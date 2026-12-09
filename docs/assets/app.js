@@ -1393,7 +1393,7 @@
       container.appendChild(sbScript);
       return;
     }
-    // Banner iframe（原有逻辑）
+    // Banner — 用 iframe srcdoc 注入（隔离 document.write，不触发 CORS）
     var key = container.dataset.adKey;
     var width = Number(container.dataset.adWidth) || 468;
     var height = Number(container.dataset.adHeight) || 60;
@@ -1401,24 +1401,19 @@
     container.style.width = width + 'px';
     container.style.maxWidth = '100%';
     container.style.height = height + 'px';
+    var html = '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=' + width + '"><style>*{margin:0;padding:0;border:0}body{overflow:hidden;background:transparent;width:' + width + 'px;height:' + height + 'px}</style></head><body>' +
+      '<script>atOptions={"key":"' + key + '","format":"iframe","height":' + height + ',"width":' + width + ',"params":{}}<' + '/script>' +
+      '<script data-cfasync="false" src="https://bauval.org/22/' + key + '"><' + '/script>' +
+      '</body></html>';
     var iframe = document.createElement('iframe');
     iframe.width = width;
     iframe.height = height;
     iframe.title = '广告';
     iframe.setAttribute('scrolling', 'no');
     iframe.setAttribute('frameborder', '0');
+    iframe.setAttribute('allowtransparency', 'true');
+    iframe.srcdoc = html;
     container.appendChild(iframe);
-    try {
-      var doc = iframe.contentWindow ? iframe.contentWindow.document : iframe.contentDocument;
-      doc.open();
-      doc.write('<!DOCTYPE html><html><head><style>*{margin:0;padding:0}body{overflow:hidden}</style></head><body>');
-      doc.write('<scr' + 'ipt>window.atOptions={"key":"' + key + '","format":"iframe","height":' + height + ',"width":' + width + ',"params":{}};</scr' + 'ipt>');
-      doc.write('<scr' + 'ipt src="https://bauval.org/22/' + key + '"></scr' + 'ipt>');
-      doc.write('</body></html>');
-      doc.close();
-    } catch (_) {
-      container.removeAttribute('data-loaded');
-    }
   }
 
   function mountAds(scope) {
