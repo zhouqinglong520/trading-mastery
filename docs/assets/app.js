@@ -719,13 +719,41 @@
   }
 
   function renderPdf(a) {
-    const body = '<div class="pdf-card"><div class="pdf-icon">📄</div>' +
+    const pdfUrl = downloadUrl(a);
+    const encodedUrl = encodeURIComponent(pdfUrl);
+    // PDF.js viewer（CDN，自动 Range 分片加载）
+    const pdfjsViewer = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.7.76/web/viewer.html?file=' + encodedUrl;
+    const body = '<div class="pdf-card">' +
+      '<div class="pdf-icon">📄</div>' +
       '<div class="pdf-description">原始 PDF / 文档资料，可在线打开或下载到本地。</div>' +
       adMarkup('pdfTop') +
-      '<p><a class="download-btn" href="' + escapeHtml(downloadUrl(a)) + '" target="_blank" rel="noopener noreferrer">📥 打开 / 下载资料' +
-      (a.fileSize ? '<span class="pdf-size">(' + escapeHtml(a.fileSize) + ')</span>' : '') + '</a></p></div>' +
-      adMarkup('pdfBottom');
+      '<div class="pdf-toolbar">' +
+        '<a class="download-btn" href="' + escapeHtml(pdfUrl) + '" target="_blank" rel="noopener noreferrer">📥 下载 PDF' +
+        (a.fileSize ? '<span class="pdf-size">(' + escapeHtml(a.fileSize) + ')</span>' : '') + '</a>' +
+        '<button class="pdf-tab active" data-mode="preview">📖 在线预览</button>' +
+        '<button class="pdf-tab" data-mode="native">🌐 原生查看</button>' +
+      '</div>' +
+      '<div class="pdf-frame-wrap" data-frame="pdfjs">' +
+        '<iframe class="pdf-frame pdfjs-frame" src="' + escapeHtml(pdfjsViewer) + '" title="PDF 在线预览" ' +
+        'loading="lazy" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe>' +
+      '</div>' +
+      '<div class="pdf-frame-wrap" data-frame="native" hidden>' +
+        '<iframe class="pdf-frame native-frame" src="' + escapeHtml(pdfUrl) + '" title="PDF 原生预览" ' +
+        'loading="lazy"></iframe>' +
+      '</div>' +
+      adMarkup('pdfBottom') +
+      '<p class="pdf-hint">💡 PDF.js 预览使用 Range 分片加载，首次只需下载当前页数据。大文件加载可能需要一点时间。</p>' +
+      '</div>';
     el.detail.innerHTML = detailShell(a, body, { progress: false });
+    // tab 切换
+    el.detail.querySelectorAll('.pdf-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        el.detail.querySelectorAll('.pdf-tab').forEach(b => b.classList.remove('active'));
+        el.detail.querySelectorAll('.pdf-frame-wrap').forEach(w => w.hidden = true);
+        btn.classList.add('active');
+        el.detail.querySelector('.pdf-frame-wrap[data-frame="' + btn.dataset.mode + '"]').hidden = false;
+      });
+    });
     finishArticleRender(a);
   }
 

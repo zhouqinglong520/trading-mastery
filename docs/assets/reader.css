@@ -454,6 +454,13 @@ mark { padding: 0 2px; border-radius: 3px; background: var(--highlight); color: 
 }
 .download-btn:hover { filter: brightness(1.08); }
 .pdf-size { margin-left: 6px; font-size: 12px; opacity: .85; }
+.pdf-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; margin: 14px 0 12px; }
+.pdf-tab { min-height: 36px; padding: 6px 16px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg-elevated); color: var(--text-soft); font-size: 13px; font-weight: 500; cursor: pointer; transition: background .15s, color .15s, border-color .15s; }
+.pdf-tab:hover { background: var(--border); color: var(--text); }
+.pdf-tab.active { background: var(--accent, #c8102e); color: #fff; border-color: var(--accent, #c8102e); }
+.pdf-frame-wrap { margin: 0 auto; width: 100%; max-width: 960px; }
+.pdf-frame { width: 100%; height: calc(100dvh - 260px); min-height: 520px; border: 1px solid var(--border); border-radius: 10px; background: #fff; }
+.pdf-hint { margin-top: 12px; font-size: 12px; color: var(--text-mute); }
 .html-frame { width: 100%; height: calc(100dvh - 150px); min-height: 480px; border: 1px solid var(--border); border-radius: 10px; background: #fff; }
 .visual-open { margin: 0 0 12px; font-size: 12px; }
 .visual-open a { color: var(--accent); }
