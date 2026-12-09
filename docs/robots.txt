@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zhouqinglong520.github.io/trading-mastery/sitemap.xml

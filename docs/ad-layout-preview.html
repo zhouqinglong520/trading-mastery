@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>📐 广告布局示意图</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, 'Segoe UI', sans-serif; background: #f5f5f5; padding: 40px 20px; color: #333; }
+  h1 { text-align: center; margin-bottom: 30px; color: #c8102e; }
+  h2 { margin: 30px 0 15px; color: #555; font-size: 18px; }
+  .label { color: #888; font-size: 12px; }
+  .ad-box { background: linear-gradient(135deg, #ffecb3, #ffd54f); border: 2px dashed #c8102e; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #c8102e; font-weight: bold; position: relative; }
+  .ad-box::before { content: "📢"; position: absolute; top: 2px; left: 6px; font-size: 10px; }
+  .content-box { background: white; border: 1px solid #ddd; border-radius: 6px; padding: 10px; font-size: 12px; color: #666; }
+  .content-box::before { content: "📄"; margin-right: 5px; }
+  .header-box { background: #c8102e; color: white; border-radius: 6px; padding: 10px; text-align: center; font-weight: bold; }
+
+  /* 桌面布局 */
+  .desktop-wrap { max-width: 1200px; margin: 0 auto; }
+  .desktop-3col { display: grid; grid-template-columns: 208px 350px 1fr; gap: 0; height: 400px; border: 1px solid #ccc; border-radius: 8px; overflow: hidden; background: #eee; }
+  .desktop-3col > div { border-right: 1px solid #ccc; padding: 8px; overflow-y: auto; }
+  .desktop-3col > div:last-child { border-right: none; }
+  .sidebar-sim { background: #fafafa; }
+  .sidebar-sim .cat-item { height: 22px; background: #e0e0e0; margin: 4px 0; border-radius: 3px; }
+  .list-sim .list-item { height: 50px; background: #e8e8e8; margin: 4px 0; border-radius: 4px; padding: 4px; }
+  .list-bottom-ad { height: 300px; margin-top: 10px; }
+
+  .article-detail { max-width: 800px; margin: 20px auto; border: 1px solid #ccc; border-radius: 8px; padding: 20px; background: white; }
+  .article-detail .header-box { margin-bottom: 15px; }
+  .article-detail .ad-box { margin: 15px 0; }
+  .article-detail .content-box { margin: 10px 0; }
+  .article-detail .native-ad { background: linear-gradient(135deg, #e1bee7, #ce93d8); border-color: #7b1fa2; color: #7b1fa2; height: 80px; }
+
+  .pdf-detail { max-width: 600px; margin: 20px auto; border: 1px solid #ccc; border-radius: 8px; padding: 20px; background: white; text-align: center; }
+  .pdf-sim { background: #e3f2fd; border: 2px solid #2196f3; border-radius: 6px; padding: 20px; margin: 10px 0; height: 200px; }
+  .download-btn { background: #c8102e; color: white; padding: 12px 24px; border-radius: 6px; display: inline-block; margin: 10px 0; font-weight: bold; }
+
+  /* 移动端 */
+  .mobile-wrap { max-width: 400px; margin: 0 auto; }
+  .mobile-frame { border: 3px solid #333; border-radius: 30px; padding: 10px; background: #1a1a1a; margin: 20px auto; }
+  .mobile-screen { background: white; border-radius: 20px; overflow: hidden; min-height: 600px; position: relative; }
+  .mobile-header { background: #c8102e; color: white; padding: 12px; display: flex; align-items: center; justify-content: space-between; }
+  .hamburger { font-size: 24px; }
+  .mobile-ad-top { height: 50px; }
+  .mobile-list { padding: 10px; }
+  .mobile-list .list-item { height: 60px; background: #e8e8e8; margin: 6px 0; border-radius: 4px; padding: 4px; }
+  .mobile-socialbar { position: absolute; bottom: 0; left: 0; right: 0; height: 50px; background: linear-gradient(135deg, #ffecb3, #ffd54f); border-top: 2px dashed #c8102e; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #c8102e; font-weight: bold; }
+  .mobile-detail { padding-bottom: 70px; }
+  .mobile-detail .header-box { margin: 10px; }
+  .mobile-detail .ad-box { margin: 10px; }
+  .mobile-detail .content-box { margin: 10px; }
+  .mobile-pdf { padding: 10px; padding-bottom: 70px; }
+
+  table { width: 100%; border-collapse: collapse; margin: 20px auto; max-width: 900px; }
+  th, td { border: 1px solid #ddd; padding: 10px; text-align: left; font-size: 13px; }
+  th { background: #c8102e; color: white; }
+  tr:nth-child(even) { background: #f9f9f9; }
+  .status-ok { color: green; font-weight: bold; }
+  .status-warn { color: orange; font-weight: bold; }
+</style>
+</head>
+<body>
+<h1>📐 Trading Mastery 广告布局验证</h1>
+
+<!-- 广告位汇总 -->
+<table>
+  <thead><tr><th>#</th><th>位置名</th><th>位置说明</th><th>桌面尺寸</th><th>移动尺寸</th><th>Key</th><th>格式</th><th>状态</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>top</td><td>文章顶部（标题下方）</td><td>468×60</td><td>320×50</td><td>07a2d13...</td><td>iframe /22/</td><td class="status-ok">✅</td></tr>
+    <tr><td>2</td><td>native</td><td>原生广告（正文内联）</td><td>—</td><td>—</td><td>ec8b16...</td><td>script /21/</td><td class="status-ok">✅</td></tr>
+    <tr><td>3</td><td>middle</td><td>文章中段（两段落之间）</td><td>300×250</td><td>300×250</td><td>3fea37...</td><td>iframe /22/</td><td class="status-ok">✅</td></tr>
+    <tr><td>4</td><td>bottom</td><td>文章底部（末尾）</td><td>728×90</td><td>320×50</td><td>b15567...</td><td>iframe /22/</td><td class="status-ok">✅</td></tr>
+    <tr><td>5</td><td>sidebar</td><td>列表区域底部</td><td>160×300</td><td>160×300</td><td>b8c4ff70...</td><td>iframe /22/</td><td class="status-ok">✅</td></tr>
+    <tr><td>6</td><td>pdfTop</td><td>PDF 下载按钮上方</td><td>160×600</td><td>160×600</td><td>05fc6e04...</td><td>iframe /22/</td><td class="status-ok">✅</td></tr>
+    <tr><td>7</td><td>pdfBottom</td><td>PDF 卡片下方</td><td>468×60</td><td>320×50</td><td>07a2d13...</td><td>iframe /22/</td><td class="status-ok">✅</td></tr>
+    <tr><td>8</td><td>header</td><td>移动端 Header 下方</td><td>(仅移动)</td><td>320×50</td><td>c1aa8daa...</td><td>iframe /22/</td><td class="status-ok">✅</td></tr>
+    <tr><td>9</td><td>socialBar</td><td>移动端底部悬浮条</td><td>(仅移动)</td><td>—</td><td>dec9ffdd...</td><td>script /14/</td><td class="status-ok">✅</td></tr>
+  </tbody>
+</table>
+
+<!-- 桌面端列表视图 -->
+<h2>🖥️ 桌面端 · 列表视图（三栏）</h2>
+<div class="desktop-wrap">
+  <div class="desktop-3col">
+    <div class="sidebar-sim">
+      <div class="label">sidebar 208px</div>
+      <div class="cat-item" style="width:80%;height:28px;background:#c8102e;"></div>
+      <div class="cat-item">游资心法</div>
+      <div class="cat-item">量价形态</div>
+      <div class="cat-item">买卖技巧</div>
+      <div class="cat-item">原始资料</div>
+      <div class="cat-item">可视化</div>
+    </div>
+    <div class="list-sim">
+      <div class="label">listPanel 350px</div>
+      <div class="list-item">📄 游资心法合集<br><span class="label">15分钟前</span></div>
+      <div class="list-item">📄 量价形态分析<br><span class="label">1小时前</span></div>
+      <div class="list-item">📄 如何识别洗盘<br><span class="label">今天</span></div>
+      <div class="list-bottom-ad ad-box">📢 sidebar<br>160×300<br>listBottomAd</div>
+    </div>
+    <div class="content-box" style="display:flex;align-items:center;justify-content:center;">右侧：文章详情区（点击列表项后显示）</div>
+  </div>
+</div>
+
+<!-- 桌面端文本文章 -->
+<h2>🖥️ 桌面端 · 文本文章详情页（广告完整序列）</h2>
+<div class="article-detail">
+  <div class="header-box">📄 游资心法合集<br><span class="label">作者 · 2026-12-01 · 阅读 3842</span></div>
+  <div class="ad-box" style="height:60px;">📢 top 468×60</div>
+  <div class="ad-box native-ad" style="height:80px;">📢 Native Banner<br>（内联原生广告）</div>
+  <div class="content-box" style="height:100px;">正文内容第一段...游资是市场中最具灵活性的资金...这里是正文文字，不会被广告遮挡，正常显示。</div>
+  <div class="ad-box" style="height:250px;width:300px;margin-left:auto;margin-right:auto;">📢 middle 300×250<br>（段落间插入）</div>
+  <div class="content-box" style="height:80px;">正文内容第二段...量价配合是判断趋势的关键...正文继续，正常渲染。</div>
+  <div class="ad-box" style="height:90px;">📢 bottom 728×90 Billboard（页面最宽）</div>
+</div>
+
+<!-- 桌面端 PDF 文章 -->
+<h2>🖥️ 桌面端 · PDF 文章详情页</h2>
+<div class="pdf-detail">
+  <h3>📄 原始资料：量价形态 PDF</h3>
+  <div class="content-box" style="margin:10px 0;">PDF 文件描述说明...</div>
+  <div class="ad-box" style="height:600px;width:160px;margin:10px auto;">📢 pdfTop<br>160×600<br>（竖版 Skyscraper）</div>
+  <div class="download-btn">⬇️ 下载 PDF</div>
+  <div class="pdf-sim">📄 PDF 预览区域</div>
+  <div class="ad-box" style="height:60px;">📢 pdfBottom 468×60</div>
+</div>
+
+<!-- 移动端 -->
+<h2>📱 移动端 · 列表视图</h2>
+<div class="mobile-wrap">
+  <div class="mobile-frame">
+    <div class="mobile-screen">
+      <div class="mobile-header">
+        <span class="hamburger">☰</span>
+        <span>📈 Trading Mastery</span>
+        <span></span>
+      </div>
+      <div class="ad-box mobile-ad-top">📢 header 320×50</div>
+      <div class="mobile-list">
+        <div class="list-item">📄 游资心法合集<br><span class="label">15分钟前</span></div>
+        <div class="list-item">📄 量价形态分析<br><span class="label">1小时前</span></div>
+        <div class="list-item">📄 如何识别洗盘<br><span class="label">今天</span></div>
+        <div class="ad-box" style="height:300px;margin-top:10px;">📢 sidebar 160×300</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<h2>📱 移动端 · 文本文章详情页</h2>
+<div class="mobile-wrap">
+  <div class="mobile-frame">
+    <div class="mobile-screen">
+      <div class="mobile-header"><span class="hamburger">☰</span><span>📄 游资心法</span><span></span></div>
+      <div class="mobile-detail">
+        <div class="header-box">文章标题<br><span class="label">作者 · 2026-12-01</span></div>
+        <div class="ad-box" style="height:50px;">📢 top 320×50</div>
+        <div class="ad-box native-ad" style="height:70px;">📢 Native Banner</div>
+        <div class="content-box" style="height:80px;">正文第一段...</div>
+        <div class="ad-box" style="height:250px;width:300px;margin:0 auto;">📢 middle 300×250</div>
+        <div class="content-box" style="height:60px;">正文第二段...</div>
+        <div class="ad-box" style="height:50px;">📢 bottom 320×50</div>
+      </div>
+      <div class="mobile-socialbar">📢 Social Bar 悬浮条</div>
+    </div>
+  </div>
+</div>
+
+<h2>📱 移动端 · PDF 文章</h2>
+<div class="mobile-wrap">
+  <div class="mobile-frame">
+    <div class="mobile-screen">
+      <div class="mobile-header"><span class="hamburger">☰</span><span>📄 PDF 资料</span><span></span></div>
+      <div class="mobile-pdf">
+        <h3>PDF 文件名</h3>
+        <div class="content-box" style="height:50px;">描述...</div>
+        <div class="ad-box" style="height:250px;margin:10px 0;">📢 pdfTop 160×600（移动端稍窄）</div>
+        <div class="download-btn" style="display:block;">⬇️ 下载 PDF</div>
+        <div class="pdf-sim" style="height:120px;margin-top:10px;">PDF 预览</div>
+        <div class="ad-box" style="height:50px;margin-top:10px;">📢 pdfBottom 320×50</div>
+      </div>
+      <div class="mobile-socialbar">📢 Social Bar 悬浮条</div>
+    </div>
+  </div>
+</div>
+
+<div style="max-width:900px;margin:30px auto;padding:20px;background:#fff3e0;border-radius:8px;border-left:4px solid #ff9800;">
+  <h3 style="color:#e65100;margin-bottom:10px;">⚠️ 影响评估</h3>
+  <p style="font-size:13px;line-height:1.8;">
+    ✅ <b>不影响原有布局</b> — 所有广告位都插在现有容器之间（不是覆盖），响应式尺寸按设备自动切换<br>
+    ✅ <b>Social Bar 不会遮挡</b> — 移动端 body 有 padding-bottom: 56px，detail-content 有 70px<br>
+    ✅ <b>PDF 页 pdfTop 160×600</b> — 竖版广告在下载按钮上方，桌面端好看；移动端稍高但不破坏<br>
+    ⚠️ <b>唯一可能的体验点</b> — 原生广告 ec8b16... 由 Adsterra 动态注入内容，渲染后可能撑开区域（Adsterra 官方决定）<br>
+    ✅ <b>所有 key 已填入</b> — 无 TODO 残留
+  </p>
+</div>
+
+</body>
+</html>
