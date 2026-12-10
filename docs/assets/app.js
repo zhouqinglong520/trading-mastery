@@ -1473,33 +1473,14 @@
 
   function mountAds(scope) {
     if (!ADS_ENABLED) return;
-    if (state.adObserver) state.adObserver.disconnect();
     const slots = [...scope.querySelectorAll('.ad-slot[data-ad-key]')].filter(s => !s.dataset.loaded);
-    if (!slots.length) return;
-    if (!('IntersectionObserver' in window)) {
-      slots.forEach(loadAdsterra);
-      return;
-    }
-    state.adObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        loadAdsterra(entry.target);
-        state.adObserver.unobserve(entry.target);
-      });
-    }, { root: el.detail || null, rootMargin: '300px 0px' });
-    slots.forEach(slot => state.adObserver.observe(slot));
-    // 同步检查：防止初始就在视口内但 IO 还没触发的 slot
-    requestAnimationFrame(() => {
-      const rect = el.detail ? el.detail.getBoundingClientRect() : { top: 0, bottom: innerHeight };
-      slots.forEach(slot => {
-        if (slot.dataset.loaded) return;
-        const r = slot.getBoundingClientRect();
-        if (r.bottom >= rect.top - 300 && r.top <= rect.bottom + 300) {
-          state.adObserver.unobserve(slot);
-          loadAdsterra(slot);
-        }
-      });
-    });
+    // 还原原始方式：直接加载所有 slot（和 sidebar 一样，不用 IntersectionObserver）
+    slots.forEach(loadAdsterra);
+    // 也处理 native-ad 和 socialbar
+    const nativeSlots = [...scope.querySelectorAll('.ad-native[data-native-key]')].filter(s => !s.dataset.loaded);
+    nativeSlots.forEach(loadAdsterra);
+    const sbSlots = [...scope.querySelectorAll('.ad-socialbar[data-ad-key]')].filter(s => !s.dataset.loaded);
+    sbSlots.forEach(loadAdsterra);
   }
 
   function observeListBottomAd() {
