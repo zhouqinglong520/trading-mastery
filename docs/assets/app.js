@@ -775,8 +775,9 @@
     const pdfUrl = downloadUrl(a);           // 相对路径（给站内 iframe、下载按钮用）
     const pdfAbsoluteUrl = a.downloadUrl;    // 完整绝对 URL（给 CDN PDF.js viewer 用）
     const encodedAbsUrl = encodeURIComponent(pdfAbsoluteUrl);
-    // PDF.js viewer（CDN，自动 Range 分片加载）— 必须传完整绝对 URL
-    const pdfjsViewer = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.7.76/web/viewer.html?file=' + encodedAbsUrl;
+    // PDF.js viewer — npm 包已移除 web/viewer.html，从 GitHub 仓库 CDN 拿
+    // 用 v3 稳定版的 viewer（v4 npm 包里只有 build 产物，没有 standalone viewer）
+    const pdfjsViewer = 'https://cdn.jsdelivr.net/gh/mozilla/pdf.js@v3.11.174/web/viewer.html?file=' + encodedAbsUrl;
     const body = '<div class="pdf-card">' +
       '<div class="pdf-icon">📄</div>' +
       '<div class="pdf-description">原始 PDF / 文档资料，可在线打开或下载到本地。</div>' +
