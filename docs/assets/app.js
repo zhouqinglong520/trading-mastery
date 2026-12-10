@@ -1443,25 +1443,32 @@
       container.appendChild(sbScript);
       return;
     }
-    // Banner — 用 iframe srcdoc 注入（隔离 document.write，不触发 CORS）
-    // 注意：key/w/h 已在上面根据调用方式设置好了，这里直接用
+    // Banner — 还原原始 doc.write 方式（比 srcdoc 更可靠）
+    // 但用你给的 bauval.org 域名替代原始 effectivecpmnetwork.com
     container.innerHTML = '';
-    container.style.width = width + 'px';
+    container.style.width = w + 'px';
     container.style.maxWidth = '100%';
-    container.style.height = height + 'px';
-    var html = '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=' + width + '"><style>*{margin:0;padding:0;border:0}body{overflow:hidden;background:transparent;width:' + width + 'px;height:' + height + 'px}</style></head><body>' +
-      '<script>atOptions={"key":"' + key + '","format":"iframe","height":' + height + ',"width":' + width + ',"params":{}}<' + '/script>' +
-      '<script data-cfasync="false" src="https://bauval.org/22/' + key + '"><' + '/script>' +
-      '</body></html>';
+    container.style.height = h + 'px';
+    container.style.margin = '16px auto';
+    container.style.overflow = 'hidden';
     var iframe = document.createElement('iframe');
-    iframe.width = width;
-    iframe.height = height;
-    iframe.title = '广告';
+    iframe.width = w;
+    iframe.height = h;
+    iframe.style.border = 'none';
+    iframe.style.overflow = 'hidden';
     iframe.setAttribute('scrolling', 'no');
     iframe.setAttribute('frameborder', '0');
-    iframe.setAttribute('allowtransparency', 'true');
-    iframe.srcdoc = html;
+    iframe.setAttribute('title', '广告');
     container.appendChild(iframe);
+    // doc.write 往同源 iframe 写内容（原始方式，最可靠）
+    var doc = iframe.contentWindow ? iframe.contentWindow.document : iframe.contentDocument;
+    doc.open();
+    doc.write('<!DOCTYPE html><html><head><meta charset="utf-8">' +
+      '<style>*{margin:0;padding:0;border:0}body{overflow:hidden;background:transparent}</style></head><body>');
+    doc.write('<scr' + 'ipt>window.atOptions={"key":"' + key + '","format":"iframe","height":' + h + ',"width":' + w + ',"params":{}};</scr' + 'ipt>');
+    doc.write('<scr' + 'ipt data-cfasync="false" src="https://bauval.org/22/' + key + '"></scr' + 'ipt>');
+    doc.write('</body></html>');
+    doc.close();
   }
 
   function mountAds(scope) {
