@@ -302,7 +302,12 @@
       });
     }
     html += '<p class="sidebar-note">内容仅供学习交流，不构成投资建议。<br>收藏与字号设置仅保存在当前浏览器。</p>';
+    html += '<div id="sidebarAd"></div>';
     el.sidebar.innerHTML = html;
+    // 立即加载 sidebar 广告（原始方式，直接调）
+    if (ADS_ENABLED) {
+      loadAdsterra('sidebarAd', '07a2d13b9fb4b43646af5334ff4a60da', 160, 60);
+    }
   }
 
   function scopedArticles() {
@@ -1394,11 +1399,28 @@
     items[index]?.scrollIntoView({ block: 'nearest' });
   }
 
-  function loadAdsterra(container) {
-    if (!ADS_ENABLED || container.dataset.loaded) return;
-    container.dataset.loaded = '1';
+  function loadAdsterra(containerOrId, keyOrObj, width, height) {
+    if (!ADS_ENABLED) return;
+    // 支持两种调用方式：
+    // 1. loadAdsterra('sidebarAd', key, w, h) — 原始方式（字符串 ID）
+    // 2. loadAdsterra(container) — 当前方式（DOM 元素，从 dataset 读）
+    var container, key, w, h;
+    if (typeof containerOrId === 'string') {
+      container = document.getElementById(containerOrId);
+      key = keyOrObj;
+      w = width;
+      h = height;
+      if (!container) return;
+    } else {
+      container = containerOrId;
+      if (!container || container.dataset.loaded) return;
+      container.dataset.loaded = '1';
+      key = container.dataset.adKey;
+      w = Number(container.dataset.adWidth) || 468;
+      h = Number(container.dataset.adHeight) || 60;
+    }
     // Native Banner — 直接注入 script + container（不走 iframe）
-    var nativeKey = container.dataset.nativeKey;
+    var nativeKey = container.dataset ? container.dataset.nativeKey : null;
     if (nativeKey) {
       var wrapper = document.createElement('div');
       wrapper.id = 'container-' + nativeKey;
@@ -1411,7 +1433,7 @@
       return;
     }
     // Social Bar — 直接注入 script（不走 iframe，用 /14/ 路径）
-    var sbKey = container.dataset.adKey;
+    var sbKey = container.dataset ? container.dataset.adKey : null;
     var isSocialBar = container.classList && container.classList.contains('ad-socialbar');
     if (isSocialBar && sbKey) {
       container.innerHTML = '';
@@ -1422,9 +1444,7 @@
       return;
     }
     // Banner — 用 iframe srcdoc 注入（隔离 document.write，不触发 CORS）
-    var key = container.dataset.adKey;
-    var width = Number(container.dataset.adWidth) || 468;
-    var height = Number(container.dataset.adHeight) || 60;
+    // 注意：key/w/h 已在上面根据调用方式设置好了，这里直接用
     container.innerHTML = '';
     container.style.width = width + 'px';
     container.style.maxWidth = '100%';
@@ -1477,18 +1497,12 @@
 
   function observeListBottomAd() {
     const wrapper = document.getElementById('listBottomAd');
-    const slot = wrapper && wrapper.querySelector('.ad-slot');
-    if (!wrapper || !slot || !ADS_ENABLED) return;
+    if (!wrapper || !ADS_ENABLED) return;
     wrapper.hidden = false;
-    if (state.listAdObserver) state.listAdObserver.disconnect();
-    if (!('IntersectionObserver' in window)) { loadAdsterra(slot); return; }
-    state.listAdObserver = new IntersectionObserver(entries => {
-      if (entries.some(entry => entry.isIntersecting)) {
-        loadAdsterra(slot);
-        state.listAdObserver.disconnect();
-      }
-    }, { root: el.listPanel, rootMargin: '200px' });
-    state.listAdObserver.observe(wrapper);
+    // 还原原始方式：直接调 loadAdsterra，不用 IntersectionObserver
+    setTimeout(() => {
+      loadAdsterra('listBottomAd', 'b8c4ff70a661ffff589e0f61782e09df', 160, 300);
+    }, 500);
   }
 
   function initTheme() {
