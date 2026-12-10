@@ -634,6 +634,15 @@
 
   function adMarkup(place) {
     if (!ADS_ENABLED) return '';
+    // 固定 id 映射（用于原始方式 loadAdsterra('detailTopAd', ...)）
+    const SLOT_IDS = {
+      top: 'detailTopAd',
+      middle: 'detailMidAd',
+      bottom: 'detailBottomAd',
+      pdfTop: 'downloadAdArea',
+      pdfBottom: 'downloadBannerArea',
+      header: 'headerBannerAd'
+    };
     // TODO: 把下面各 key 替换为 Adsterra 后台 GET CODE 拿到的真实 atOptions.key
     const ADS = {
       banner460x60:   { key: '07a2d13b9fb4b43646af5334ff4a60da', width: 468, height: 60,  format: 'iframe' },
@@ -660,6 +669,7 @@
     };
     const c = configs[place];
     if (!c) return '';
+    const sid = SLOT_IDS[place] || '';
     if (c.format === 'socialbar') {
       return '<div class="ad-socialbar" data-ad-container="' + place + '" data-ad-key="' + c.key + '"></div>';
     }
@@ -667,8 +677,10 @@
       return '<div class="article-ad article-ad-native" data-ad-container="' + place + '" data-ad-key="' + c.key + '"><span class="ad-label">广告</span>' +
         '<div class="ad-native" data-native-key="' + c.key + '"></div></div>';
     }
+    // Banner — 带固定 id，供原始方式 loadAdsterra 直接定位
+    const slotAttr = sid ? ' id="' + sid + '"' : '';
     return '<div class="article-ad" data-ad-container="' + place + '"><span class="ad-label">广告</span>' +
-      '<div class="ad-slot" data-ad-key="' + c.key + '" data-ad-width="' + c.width + '" data-ad-height="' + c.height + '"></div></div>';
+      '<div class="ad-slot"' + slotAttr + ' data-ad-key="' + c.key + '" data-ad-width="' + c.width + '" data-ad-height="' + c.height + '"></div></div>';
   }
 
   function splitRenderedHtml(html) {
@@ -1155,22 +1167,22 @@
   function finishArticleRender(a) {
     updateFontLabel();
     buildToc();
-    mountAds(el.detail);
-    // Header banner 移动端显示
-    var hb = document.getElementById('headerBanner');
-    if (hb && ADS_ENABLED) {
-      hb.hidden = false;
-      mountAds(hb);
-    }
-    // Social Bar 移动端悬浮
-    var sb = document.getElementById('socialBar');
-    if (!sb && ADS_ENABLED && (window.matchMedia ? window.matchMedia('(max-width: 900px)').matches : innerWidth <= 900)) {
-      sb = document.createElement('div');
-      sb.id = 'socialBar';
-      sb.innerHTML = '<div class="ad-slot" data-ad-key="TODO_socialbar_key" data-ad-format="socialbar"></div>';
-      document.body.appendChild(sb);
-      mountAds(sb);
-    }
+    // 还原原始方式：文章广告直接用固定 id + setTimeout 加载（和原始版本一模一样）
+    setTimeout(() => {
+      if (ADS_ENABLED && !a.isPdf && !a.isHtml) {
+        var isMobile = innerWidth <= 900;
+        loadAdsterra('detailTopAd',   '07a2d13b9fb4b43646af5334ff4a60da', isMobile ? 320 : 468, isMobile ? 50 : 60);
+        loadAdsterra('detailBottomAd', 'b15567b20e483ea0fb84a90dff016991', isMobile ? 320 : 728, isMobile ? 50 : 90);
+        if ((a.content || '').length > 3000) {
+          loadAdsterra('detailMidAd', '3fea37f26fcbda4a0ce245e67d31f438', 300, 250);
+        }
+      }
+      // PDF 文章的下载区广告
+      if (ADS_ENABLED && a.isPdf) {
+        loadAdsterra('downloadAdArea',    '05fc6e04693881a3beb4a87f429bb2a2', 160, 600);
+        loadAdsterra('downloadBannerArea', '07a2d13b9fb4b43646af5334ff4a60da', 468, 60);
+      }
+    }, 300);
     el.detail.scrollTop = 0;
     updateReadingProgress();
     updateTocActive();
