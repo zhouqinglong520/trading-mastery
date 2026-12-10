@@ -1173,7 +1173,8 @@
         var isMobile = innerWidth <= 900;
         loadAdsterra('detailTopAd',   '07a2d13b9fb4b43646af5334ff4a60da', isMobile ? 320 : 468, isMobile ? 50 : 60);
         loadAdsterra('detailBottomAd', 'b15567b20e483ea0fb84a90dff016991', isMobile ? 320 : 728, isMobile ? 50 : 90);
-        if ((a.content || '').length > 3000) {
+        // 只要 slot 存在就加载（splitRenderedHtml 决定是否生成）
+        if (document.getElementById('detailMidAd')) {
           loadAdsterra('detailMidAd', '3fea37f26fcbda4a0ce245e67d31f438', 300, 250);
         }
       }
