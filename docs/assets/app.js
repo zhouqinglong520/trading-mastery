@@ -683,26 +683,51 @@
       '<div class="ad-slot"' + slotAttr + ' data-ad-key="' + c.key + '" data-ad-width="' + c.width + '" data-ad-height="' + c.height + '"></div></div>';
   }
 
+  /**
+   * 把渲染后的 HTML 按 ~5000 字符一段切分，优先在标题/段落/表格等自然断点处切。
+   * 返回 { segments: [html, html, ...], needMidAds: boolean }
+   * — 每两段正文之间可以插广告（方块 + 横条交替）。
+   */
   function splitRenderedHtml(html) {
-    if (html.length < 6000) return { top: html, middle: '', bottom: '' };
-    const midpoint = Math.floor(html.length / 2);
-    const tags = ['</h2>', '</h3>', '</h4>', '</p>', '</table>', '</ul>', '</ol>'];
-    let best = -1;
-    let bestDistance = Infinity;
-    tags.forEach(tag => {
-      let index = html.indexOf(tag, Math.max(0, midpoint - 2500));
-      while (index !== -1 && index < midpoint + 2500) {
-        const end = index + tag.length;
-        const distance = Math.abs(end - midpoint);
-        if (distance < bestDistance) {
-          bestDistance = distance;
-          best = end;
-        }
-        index = html.indexOf(tag, index + 1);
+    var MIN_SEG = 5000;
+    if (html.length < MIN_SEG * 2) {
+      return { segments: [html], needMidAds: false };
+    }
+    var tags = ['</h1>', '</h2>', '</h3>', '</h4>', '</h5>', '</p>', '</table>', '</ul>', '</ol>'];
+    var segments = [];
+    var start = 0;
+    while (start < html.length) {
+      // 剩余内容不足一段 → 全收进来
+      if (start + MIN_SEG >= html.length) {
+        segments.push(html.slice(start));
+        break;
       }
-    });
-    if (best < 0) return { top: html, middle: '', bottom: '' };
-    return { top: html.slice(0, best), middle: true, bottom: html.slice(best) };
+      // 目标切分点：start + MIN_SEG
+      var target = start + MIN_SEG;
+      var best = -1, bestDist = Infinity;
+      tags.forEach(function(tag) {
+        var idx = html.indexOf(tag, Math.max(start, target - 2000));
+        while (idx !== -1 && idx < target + 2000) {
+          var end = idx + tag.length;
+          var dist = Math.abs(end - target);
+          if (dist < bestDist) { bestDist = dist; best = end; }
+          idx = html.indexOf(tag, idx + 1);
+        }
+      });
+      if (best < 0 || best <= start) {
+        segments.push(html.slice(start));
+        break;
+      }
+      segments.push(html.slice(start, best));
+      start = best;
+    }
+    return { segments: segments, needMidAds: segments.length > 1 };
+  }
+
+  /** 生成一个简易 banner 广告 slot HTML（带固定 id，供原始方式 loadAdsterra 定位） */
+  function bannerSlotHTML(id, w, h, key) {
+    return '<div class="article-ad"><span class="ad-label">广告</span>' +
+      '<div class="ad-slot" id="' + id + '" data-ad-key="' + key + '" data-ad-width="' + w + '" data-ad-height="' + h + '"></div></div>';
   }
 
   async function renderTextArticle(a, token) {
@@ -720,12 +745,23 @@
         html = html.replace(/^\s*<h1\b[^>]*>[\s\S]*?<\/h1>/i, '');
       }
       const parts = splitRenderedHtml(html);
-      const body = adMarkup('top') +
-        adMarkup('native') +
-        '<div class="article-body">' + parts.top + '</div>' +
-        (parts.middle ? adMarkup('middle') : '') +
-        (parts.bottom ? '<div class="article-body">' + parts.bottom + '</div>' : '') +
-        adMarkup('bottom');
+      // 中间方块 300x250 key 和 横条 key（移动 320x50 / 桌面 468x60，复用顶部广告 key）
+      var midSquareKey = '3fea37f26fcbda4a0ce245e67d31f438';
+      var isMobileAd = innerWidth <= 900;
+      var midBannerKey = isMobileAd ? 'c1aa8daa344d8dc37ddef4abb17be60b' : '07a2d13b9fb4b43646af5334ff4a60da';
+      var midBannerW = isMobileAd ? 320 : 468;
+      var midBannerH = isMobileAd ? 50 : 60;
+      // 构建 body：topAd + native + seg0 + [squareAd + bannerAd + seg1 + ...] + bottomAd
+      var body = adMarkup('top') + adMarkup('native');
+      parts.segments.forEach(function(seg, idx) {
+        body += '<div class="article-body">' + seg + '</div>';
+        if (idx < parts.segments.length - 1) {
+          // 每段正文之后插一个 300x250 方块 + 一个横条
+          body += bannerSlotHTML('detailMidAd_' + (idx + 1), 300, 250, midSquareKey);
+          body += bannerSlotHTML('detailMidBanner_' + (idx + 1), midBannerW, midBannerH, midBannerKey);
+        }
+      });
+      body += adMarkup('bottom');
       el.detail.innerHTML = detailShell(a, body);
       finishArticleRender(a);
     } catch (error) {
@@ -1171,12 +1207,26 @@
     setTimeout(() => {
       if (ADS_ENABLED && !a.isPdf && !a.isHtml) {
         var isMobile = innerWidth <= 900;
+        // 顶部和底部固定广告
         loadAdsterra('detailTopAd',   '07a2d13b9fb4b43646af5334ff4a60da', isMobile ? 320 : 468, isMobile ? 50 : 60);
         loadAdsterra('detailBottomAd', 'b15567b20e483ea0fb84a90dff016991', isMobile ? 320 : 728, isMobile ? 50 : 90);
-        // 只要 slot 存在就加载（splitRenderedHtml 决定是否生成）
+        // 所有中间方块广告：detailMidAd_1, detailMidAd_2, ...
+        document.querySelectorAll('[id^="detailMidAd_"]').forEach(function(slot) {
+          loadAdsterra(slot.id, '3fea37f26fcbda4a0ce245e67d31f438', 300, 250);
+        });
+        // 中间横条广告：detailMidBanner_1, detailMidBanner_2, ...
+        var midBannerKey = isMobile ? 'c1aa8daa344d8dc37ddef4abb17be60b' : '07a2d13b9fb4b43646af5334ff4a60da';
+        document.querySelectorAll('[id^="detailMidBanner_"]').forEach(function(slot) {
+          loadAdsterra(slot.id, midBannerKey, isMobile ? 320 : 468, isMobile ? 50 : 60);
+        });
+        // 兼容：旧版 detailMidAd（如果存在）
         if (document.getElementById('detailMidAd')) {
           loadAdsterra('detailMidAd', '3fea37f26fcbda4a0ce245e67d31f438', 300, 250);
         }
+        // Native 广告（之前漏掉了！）— adMarkup('native') 生成的 .ad-native[data-native-key]
+        document.querySelectorAll('.ad-native[data-native-key]').forEach(function(slot) {
+          if (!slot.dataset.loaded) loadAdsterra(slot);
+        });
       }
       // PDF 文章的下载区广告
       if (ADS_ENABLED && a.isPdf) {
@@ -1420,10 +1470,11 @@
     var container, key, w, h;
     if (typeof containerOrId === 'string') {
       container = document.getElementById(containerOrId);
+      if (!container || container.dataset.loaded) return;
+      container.dataset.loaded = '1';
       key = keyOrObj;
       w = width;
       h = height;
-      if (!container) return;
     } else {
       container = containerOrId;
       if (!container || container.dataset.loaded) return;
