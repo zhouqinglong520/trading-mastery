@@ -834,9 +834,18 @@
       var midBannerKey = isMobileAd ? 'c1aa8daa344d8dc37ddef4abb17be60b' : '07a2d13b9fb4b43646af5334ff4a60da';
       var midBannerW = isMobileAd ? 320 : 468;
       var midBannerH = isMobileAd ? 50 : 60;
-      // 构建 body：下载条 + topAd + native + seg0 + [squareAd + bannerAd + seg1 + ...] + bottomAd
+      // 构建 body：topAd + native + seg0 + [squareAd + bannerAd + seg1 + ...] + downloadSection + bottomAd
       var body = '';
-      // 下载区：有原始文件链接（PDF/Excel）或 Markdown 源（笔记）都显示
+      body += adMarkup('top') + adMarkup('native');
+      parts.segments.forEach(function(seg, idx) {
+        body += '<div class="article-body">' + seg + '</div>';
+        if (idx < parts.segments.length - 1) {
+          // 每段正文之后插一个 300x250 方块 + 一个横条
+          body += bannerSlotHTML('detailMidAd_' + (idx + 1), 300, 250, midSquareKey);
+          body += bannerSlotHTML('detailMidBanner_' + (idx + 1), midBannerW, midBannerH, midBannerKey);
+        }
+      });
+      // 下载区移到正文最底部（最后一个广告之前）
       if (a.downloadUrl || content) {
         body += '<div class="pdf-card">';
         if (a.downloadUrl) {
@@ -868,15 +877,6 @@
         }
         body += '</div>';
       }
-      body += adMarkup('top') + adMarkup('native');
-      parts.segments.forEach(function(seg, idx) {
-        body += '<div class="article-body">' + seg + '</div>';
-        if (idx < parts.segments.length - 1) {
-          // 每段正文之后插一个 300x250 方块 + 一个横条
-          body += bannerSlotHTML('detailMidAd_' + (idx + 1), 300, 250, midSquareKey);
-          body += bannerSlotHTML('detailMidBanner_' + (idx + 1), midBannerW, midBannerH, midBannerKey);
-        }
-      });
       body += adMarkup('bottom');
       el.detail.innerHTML = detailShell(a, body);
       // 绑定原始文件下载按钮（fetch+blob 强制下载 PDF/Excel/Doc）
@@ -929,8 +929,6 @@
       '<div class="pdf-description">原始 PDF / 文档资料，可在线打开或下载到本地。</div>' +
       adMarkup('pdfTop') +
       '<div class="pdf-toolbar">' +
-        '<button type="button" class="download-btn" data-dl-url="' + escapeHtml(pdfAbsoluteUrl) + '" data-dl-fn="' + escapeHtml(dlFn) + '">📥 下载 PDF' +
-        (a.fileSize ? '<span class="pdf-size">(' + escapeHtml(a.fileSize) + ')</span>' : '') + '</button>' +
         '<button class="pdf-tab active" data-mode="preview">📖 在线预览</button>' +
         '<button class="pdf-tab" data-mode="native">🌐 原生查看</button>' +
       '</div>' +
@@ -941,6 +939,10 @@
       '<div class="pdf-frame-wrap" data-frame="native" hidden>' +
         '<iframe class="pdf-frame native-frame" src="' + escapeHtml(pdfUrl) + '" title="PDF 原生预览" ' +
         'loading="lazy"></iframe>' +
+      '</div>' +
+      '<div class="download-row">' +
+        '<button type="button" class="download-btn" data-dl-url="' + escapeHtml(pdfAbsoluteUrl) + '" data-dl-fn="' + escapeHtml(dlFn) + '">📥 下载 PDF' +
+        (a.fileSize ? '<span class="pdf-size">(' + escapeHtml(a.fileSize) + ')</span>' : '') + '</button>' +
       '</div>' +
       adMarkup('pdfBottom') +
       '<p class="pdf-hint">💡 PDF.js 预览使用 Range 分片加载，首次只需下载当前页数据。大文件加载可能需要一点时间。</p>' +
