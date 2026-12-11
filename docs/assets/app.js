@@ -85,7 +85,43 @@
     setTimeout(function() { URL.revokeObjectURL(url); }, 500);
   }
 
-  /** fetch 远程 URL 然后用 Blob 强制下载（比 <a download> 更可靠，不怕 Content-Type inline） */
+  /** 记录已触发过广告的 article id（内存中，每个 id 只触发一次） */
+  var articleAdTriggered = new Set();
+
+  /**
+   * 第一次点击下载按钮：触发一次 Adsterra Popunder 广告
+   * 第二次点击：真正下载
+   * — 每个文章 id 只触发一次广告（用内存 Set 记录）
+   */
+  function triggerAdThenDownload(articleId, doDownload) {
+    if (articleAdTriggered.has(articleId)) {
+      // 第二次点击 → 真下载
+      doDownload();
+      return;
+    }
+    articleAdTriggered.add(articleId);
+    // 触发 Adsterra Popunder（push2friends 格式）
+    try {
+      var pu = document.createElement('script');
+      pu.src = 'https://bauval.org/p4/442453/22/?key=c1aa8daa344d8dc37ddef4abb17be60b&pop=under';
+      pu.async = true;
+      // 用完即删，防止污染 DOM
+      pu.onload = pu.onerror = function() { pu.remove(); };
+      document.body.appendChild(pu);
+    } catch (_) {}
+    // 弹出提示
+    showToast('👉 已为你弹出一个广告，点一次"允许"或关闭它，然后再点下载按钮即可获取文件 🚀', 4000);
+  }
+
+  /** Toast 提示 */
+  function showToast(msg, ms) {
+    var t = document.createElement('div');
+    t.className = 'download-toast';
+    t.textContent = msg;
+    document.body.appendChild(t);
+    requestAnimationFrame(function() { t.classList.add('show'); });
+    setTimeout(function() { t.classList.remove('show'); setTimeout(function() { t.remove(); }, 300); }, ms || 3000);
+  }
   function downloadFromUrl(url, filename) {
     fetch(url).then(function(res) {
       if (!res.ok) throw new Error('下载失败 HTTP ' + res.status);
@@ -846,24 +882,29 @@
       // 绑定原始文件下载按钮（fetch+blob 强制下载 PDF/Excel/Doc）
       el.detail.querySelectorAll('[data-dl-url]').forEach(function(btn) {
         btn.addEventListener('click', function() {
-          downloadFromUrl(btn.dataset.dlUrl, btn.dataset.dlFn || 'file');
+          triggerAdThenDownload(a.id, function() {
+            downloadFromUrl(btn.dataset.dlUrl, btn.dataset.dlFn || 'file');
+          });
         });
       });
-      // 绑定笔记下载按钮（Markdown / HTML / TXT）
+      // 绑定笔记下载按钮（Markdown / HTML / TXT）+ 脑图下载按钮也统一走触发广告逻辑
       if (content && !a.isPdf && !a.isHtml && !a.isMindmap) {
         var renderedHtml = window.marked.parse(content || '');
         document.querySelectorAll('[data-dl-md], [data-dl-html], [data-dl-txt]').forEach(function(btn) {
           btn.addEventListener('click', function() {
             var title = btn.getAttribute('data-dl-md') || btn.getAttribute('data-dl-html') || btn.getAttribute('data-dl-txt') || 'article';
-            if (btn.hasAttribute('data-dl-md')) {
-              downloadBlob(content, safeFilename(title, '.md'), 'text/markdown;charset=utf-8');
-            } else if (btn.hasAttribute('data-dl-html')) {
-              downloadBlob('<!DOCTYPE html><html><head><meta charset="UTF-8"><title>' + title +
-                '</title></head><body>' + renderedHtml + '</body></html>', safeFilename(title, '.html'), 'text/html;charset=utf-8');
-            } else if (btn.hasAttribute('data-dl-txt')) {
-              var plain = renderedHtml.replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ').replace(/\n{3,}/g, '\n\n');
-              downloadBlob(plain.trim(), safeFilename(title, '.txt'), 'text/plain;charset=utf-8');
-            }
+            var doDl = function() {
+              if (btn.hasAttribute('data-dl-md')) {
+                downloadBlob(content, safeFilename(title, '.md'), 'text/markdown;charset=utf-8');
+              } else if (btn.hasAttribute('data-dl-html')) {
+                downloadBlob('<!DOCTYPE html><html><head><meta charset="UTF-8"><title>' + title +
+                  '</title></head><body>' + renderedHtml + '</body></html>', safeFilename(title, '.html'), 'text/html;charset=utf-8');
+              } else if (btn.hasAttribute('data-dl-txt')) {
+                var plain = renderedHtml.replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ').replace(/\n{3,}/g, '\n\n');
+                downloadBlob(plain.trim(), safeFilename(title, '.txt'), 'text/plain;charset=utf-8');
+              }
+            };
+            triggerAdThenDownload(a.id, doDl);
           });
         });
       }
@@ -905,10 +946,12 @@
       '<p class="pdf-hint">💡 PDF.js 预览使用 Range 分片加载，首次只需下载当前页数据。大文件加载可能需要一点时间。</p>' +
       '</div>';
     el.detail.innerHTML = detailShell(a, body, { progress: false });
-    // 下载按钮 fetch+blob 绑定
+    // 下载按钮 fetch+blob 绑定（第一次触发广告，第二次才下载）
     el.detail.querySelectorAll('[data-dl-url]').forEach(function(btn) {
       btn.addEventListener('click', function() {
-        downloadFromUrl(btn.dataset.dlUrl, btn.dataset.dlFn || 'file');
+        triggerAdThenDownload(a.id, function() {
+          downloadFromUrl(btn.dataset.dlUrl, btn.dataset.dlFn || 'file');
+        });
       });
     });
     // tab 切换
@@ -964,19 +1007,22 @@
       if (token !== state.articleToken) return;
       state.mindmapData = mindmapDataCache.get(trader);
       initMindmapSvg();
-      // 绑定脑图下载按钮
+      // 绑定脑图下载按钮（JSON / SVG）
       document.querySelectorAll('[data-mm-dl-json], [data-mm-dl-svg]').forEach(function(btn) {
         btn.addEventListener('click', function() {
           var title = btn.getAttribute('data-mm-dl-json') || btn.getAttribute('data-mm-dl-svg') || 'mindmap';
-          if (btn.hasAttribute('data-mm-dl-json')) {
-            downloadBlob(JSON.stringify(state.mindmapData, null, 2), safeFilename(title, '_mindmap.json'), 'application/json;charset=utf-8');
-          } else if (btn.hasAttribute('data-mm-dl-svg')) {
-            var svg = document.getElementById('mindmapSvg');
-            if (svg) {
-              var serializer = new XMLSerializer();
-              downloadBlob(serializer.serializeToString(svg), safeFilename(title, '_mindmap.svg'), 'image/svg+xml;charset=utf-8');
+          var doDl = function() {
+            if (btn.hasAttribute('data-mm-dl-json')) {
+              downloadBlob(JSON.stringify(state.mindmapData, null, 2), safeFilename(title, '_mindmap.json'), 'application/json;charset=utf-8');
+            } else if (btn.hasAttribute('data-mm-dl-svg')) {
+              var svg = document.getElementById('mindmapSvg');
+              if (svg) {
+                var serializer = new XMLSerializer();
+                downloadBlob(serializer.serializeToString(svg), safeFilename(title, '_mindmap.svg'), 'image/svg+xml;charset=utf-8');
+              }
             }
-          }
+          };
+          triggerAdThenDownload(a.id, doDl);
         });
       });
       finishArticleRender(a);
