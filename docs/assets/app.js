@@ -72,6 +72,24 @@
   let favorites = readFavorites();
   let recent = readRecent();
 
+  /** 用 Blob 触发浏览器下载（纯前端，不需要服务器） */
+  function downloadBlob(content, filename, mimeType) {
+    var blob = new Blob([content], { type: mimeType || 'text/plain;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function() { URL.revokeObjectURL(url); }, 500);
+  }
+
+  /** 把标题转成安全文件名 */
+  function safeFilename(title, ext) {
+    return (title || 'article').replace(/[\\/:*?"<>|\r\n\t]/g, '_').slice(0, 80) + ext;
+  }
+
   function readFavorites() {
     try {
       const value = JSON.parse(localStorage.getItem(FAV_KEY) || '[]');
@@ -751,18 +769,33 @@
       var midBannerKey = isMobileAd ? 'c1aa8daa344d8dc37ddef4abb17be60b' : '07a2d13b9fb4b43646af5334ff4a60da';
       var midBannerW = isMobileAd ? 320 : 468;
       var midBannerH = isMobileAd ? 50 : 60;
-      // 构建 body：下载条（如有）+ topAd + native + seg0 + [squareAd + bannerAd + seg1 + ...] + bottomAd
+      // 构建 body：下载条 + topAd + native + seg0 + [squareAd + bannerAd + seg1 + ...] + bottomAd
       var body = '';
-      if (a.downloadUrl) {
-        var dlLabel = a.docType === 'Excel笔记' ? '📥 下载 Excel'
-                   : a.docType === '原始资料' ? '📥 下载 PDF'
-                   : '📥 下载原文件';
-        var dlMeta = a.fileSize ? ' (' + escapeHtml(a.fileSize) + ')' : '';
-        body += '<div class="pdf-card">' +
-          '<a class="download-btn" href="' + escapeHtml(downloadUrl(a)) + '" target="_blank" rel="noopener noreferrer">' +
-          dlLabel + dlMeta + '</a>' +
-          '<p class="pdf-hint">💡 这是一份原始 Excel 文件，浏览器不支持在线预览，请下载后用 Excel / WPS 打开。</p>' +
-          '</div>';
+      // 下载区：有原始文件链接（PDF/Excel）或 Markdown 源（笔记）都显示
+      if (a.downloadUrl || content) {
+        body += '<div class="pdf-card">';
+        if (a.downloadUrl) {
+          // Excel笔记 / 原始资料 PDF → 直接链到原始文件
+          var dlLabel = a.docType === 'Excel笔记' ? '📥 下载 Excel'
+                     : a.docType === '原始资料' ? '📥 下载 PDF'
+                     : '📥 下载原文件';
+          var dlMeta = a.fileSize ? ' (' + escapeHtml(a.fileSize) + ')' : '';
+          body += '<a class="download-btn" href="' + escapeHtml(downloadUrl(a)) + '" target="_blank" rel="noopener noreferrer">' +
+            dlLabel + dlMeta + '</a>';
+        }
+        // 笔记类型：额外提供 Markdown / HTML / TXT 三种格式下载
+        if (content && !a.isPdf && !a.isHtml && !a.isMindmap) {
+          var fnTitle = safeFilename(a.title, '');
+          body += '<div class="download-row">' +
+            '<button type="button" class="download-btn" data-dl-md="' + escapeHtml(fnTitle) + '">📝 下载 Markdown</button>' +
+            '<button type="button" class="download-btn" data-dl-html="' + escapeHtml(fnTitle) + '">🌐 下载 HTML</button>' +
+            '<button type="button" class="download-btn" data-dl-txt="' + escapeHtml(fnTitle) + '">📄 下载纯文本</button>' +
+            '</div>' +
+            '<p class="pdf-hint">💡 笔记支持三种格式下载：Markdown 源文件可二次编辑，HTML 保留排版，纯文本方便复制。</p>';
+        } else if (a.downloadUrl && a.docType === 'Excel笔记') {
+          body += '<p class="pdf-hint">💡 这是一份原始 Excel 文件，浏览器不支持在线预览，请下载后用 Excel / WPS 打开。</p>';
+        }
+        body += '</div>';
       }
       body += adMarkup('top') + adMarkup('native');
       parts.segments.forEach(function(seg, idx) {
@@ -775,6 +808,24 @@
       });
       body += adMarkup('bottom');
       el.detail.innerHTML = detailShell(a, body);
+      // 绑定笔记下载按钮（Markdown / HTML / TXT）
+      if (content && !a.isPdf && !a.isHtml && !a.isMindmap) {
+        var renderedHtml = window.marked.parse(content || '');
+        document.querySelectorAll('[data-dl-md], [data-dl-html], [data-dl-txt]').forEach(function(btn) {
+          btn.addEventListener('click', function() {
+            var title = btn.getAttribute('data-dl-md') || btn.getAttribute('data-dl-html') || btn.getAttribute('data-dl-txt') || 'article';
+            if (btn.hasAttribute('data-dl-md')) {
+              downloadBlob(content, safeFilename(title, '.md'), 'text/markdown;charset=utf-8');
+            } else if (btn.hasAttribute('data-dl-html')) {
+              downloadBlob('<!DOCTYPE html><html><head><meta charset="UTF-8"><title>' + title +
+                '</title></head><body>' + renderedHtml + '</body></html>', safeFilename(title, '.html'), 'text/html;charset=utf-8');
+            } else if (btn.hasAttribute('data-dl-txt')) {
+              var plain = renderedHtml.replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ').replace(/\n{3,}/g, '\n\n');
+              downloadBlob(plain.trim(), safeFilename(title, '.txt'), 'text/plain;charset=utf-8');
+            }
+          });
+        });
+      }
       finishArticleRender(a);
     } catch (error) {
       if (token !== state.articleToken) return;
@@ -826,7 +877,13 @@
 
   function renderVisual(a) {
     const src = 'viz/' + a.htmlFile;
-    const body = '<p class="visual-open"><a href="' + escapeHtml(src) + '" target="_blank" rel="noopener noreferrer">在新窗口打开可视化页面 ↗</a></p>' +
+    const fnTitle = safeFilename(a.title, '');
+    const body = '<div class="pdf-card">' +
+      '<a class="download-btn" href="' + escapeHtml(src) + '" target="_blank" rel="noopener noreferrer">' +
+      '📥 下载原始 HTML 文件</a>' +
+      '<p class="pdf-hint">💡 这是一个交互式可视化页面，可在浏览器中打开，也可下载 HTML 文件到本地离线查看。</p>' +
+      '</div>' +
+      '<p class="visual-open"><a href="' + escapeHtml(src) + '" target="_blank" rel="noopener noreferrer">在新窗口打开可视化页面 ↗</a></p>' +
       '<iframe class="html-frame" src="' + escapeHtml(src) + '" title="' + escapeHtml(a.title) + '" loading="eager" ' +
       'sandbox="allow-scripts allow-same-origin allow-popups allow-forms allow-top-navigation"></iframe>';
     el.detail.innerHTML = detailShell(a, body, { progress: false });
@@ -836,7 +893,13 @@
   async function renderMindmap(a, token) {
     const trader = subcategoryName(a);
     state.mindmapQuery = '';
-    const body = '<div class="mindmap-shell">' +
+    const fnTitle = safeFilename(trader, '');
+    const body = '<div class="pdf-card mindmap-download-bar">' +
+      '<button type="button" class="download-btn" data-mm-dl-json="' + escapeHtml(fnTitle) + '">📥 下载脑图 JSON</button>' +
+      '<button type="button" class="download-btn" data-mm-dl-svg="' + escapeHtml(fnTitle) + '">🖼️ 下载 SVG 图片</button>' +
+      '<p class="pdf-hint">💡 脑图支持两种格式：JSON 数据可导入 XMind / ProcessOn 等工具，SVG 图片可直接查看或嵌入文档。</p>' +
+      '</div>' +
+      '<div class="mindmap-shell">' +
       '<div class="mindmap-toolbar">' +
         '<input class="mindmap-search" id="mindmapSearch" type="search" placeholder="筛选章节…" aria-label="筛选思维导图章节">' +
         '<button type="button" data-action="mm-expand">📂 全展开</button>' +
@@ -853,6 +916,21 @@
       if (token !== state.articleToken) return;
       state.mindmapData = mindmapDataCache.get(trader);
       initMindmapSvg();
+      // 绑定脑图下载按钮
+      document.querySelectorAll('[data-mm-dl-json], [data-mm-dl-svg]').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          var title = btn.getAttribute('data-mm-dl-json') || btn.getAttribute('data-mm-dl-svg') || 'mindmap';
+          if (btn.hasAttribute('data-mm-dl-json')) {
+            downloadBlob(JSON.stringify(state.mindmapData, null, 2), safeFilename(title, '_mindmap.json'), 'application/json;charset=utf-8');
+          } else if (btn.hasAttribute('data-mm-dl-svg')) {
+            var svg = document.getElementById('mindmapSvg');
+            if (svg) {
+              var serializer = new XMLSerializer();
+              downloadBlob(serializer.serializeToString(svg), safeFilename(title, '_mindmap.svg'), 'image/svg+xml;charset=utf-8');
+            }
+          }
+        });
+      });
       finishArticleRender(a);
     } catch (_) {
       if (token !== state.articleToken) return;
