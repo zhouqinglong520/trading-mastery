@@ -471,6 +471,8 @@ mark { padding: 0 2px; border-radius: 3px; background: var(--highlight); color: 
   cursor: pointer;
 }
 .download-btn:hover { filter: brightness(1.08); }
+.download-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 14px 0 8px; }
+.download-row .download-btn { padding: 8px 16px; font-size: 14px; min-height: 40px; }
 .pdf-size { margin-left: 6px; font-size: 12px; opacity: .85; }
 .pdf-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; margin: 14px 0 12px; }
 .pdf-tab { min-height: 36px; padding: 6px 16px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg-elevated); color: var(--text-soft); font-size: 13px; font-weight: 500; cursor: pointer; transition: background .15s, color .15s, border-color .15s; }
