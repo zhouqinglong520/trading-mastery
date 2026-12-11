@@ -438,6 +438,19 @@ mark { padding: 0 2px; border-radius: 3px; background: var(--highlight); color: 
   color: var(--accent, #c8102e);
   font-weight: 600;
 }
+
+/* ===== 下载前先点广告的 Toast 提示 ===== */
+.download-toast {
+  position: fixed; left: 50%; top: 20px; transform: translateX(-50%) translateY(-20px);
+  background: linear-gradient(135deg, #c8102e, #e8364e); color: #fff;
+  padding: 14px 22px; border-radius: 12px;
+  font-size: 14px; font-weight: 500; line-height: 1.5;
+  max-width: 420px; text-align: center;
+  box-shadow: 0 8px 32px rgba(200,16,46,0.45);
+  z-index: 9999; pointer-events: none;
+  opacity: 0; transition: opacity 0.3s, transform 0.3s;
+}
+.download-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 #listBottomAd { margin: 0; padding: 10px 14px 18px; }
 /* Header banner 320x50 - 只在移动端显示 */
 #headerBanner { display: none; background: var(--bg-elevated); border-bottom: 1px solid var(--border); padding: 6px; text-align: center; }
