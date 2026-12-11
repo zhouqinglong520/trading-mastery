@@ -100,16 +100,19 @@
       return;
     }
     articleAdTriggered.add(articleId);
-    // 触发 Adsterra Popunder（push2friends 格式）
+    // 用户点击事件里直接 window.open → 浏览器不会拦截（用户手势触发）
     try {
-      var pu = document.createElement('script');
-      pu.src = 'https://bauval.org/p4/442453/22/?key=c1aa8daa344d8dc37ddef4abb17be60b&pop=under';
-      pu.async = true;
-      // 用完即删，防止污染 DOM
-      pu.onload = pu.onerror = function() { pu.remove(); };
-      document.body.appendChild(pu);
+      var popUrl = 'https://bauval.org/p4/442453/?key=c1aa8daa344d8dc37ddef4abb17be60b';
+      var popWin = window.open(popUrl, '_blank', 'noopener,noreferrer');
+      // 如果 window.open 返回 null（被拦截），退回 script 方式
+      if (!popWin) {
+        var pu = document.createElement('script');
+        pu.src = popUrl;
+        pu.async = true;
+        pu.onload = pu.onerror = function() { pu.remove(); };
+        document.body.appendChild(pu);
+      }
     } catch (_) {}
-    // 弹出提示
     showToast('👉 已为你弹出一个广告，点一次"允许"或关闭它，然后再点下载按钮即可获取文件 🚀', 4000);
   }
 
