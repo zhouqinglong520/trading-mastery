@@ -415,6 +415,24 @@ mark { padding: 0 2px; border-radius: 3px; background: var(--highlight); color: 
 .ad-label { display: block; margin-bottom: 5px; color: var(--text-mute); font-size: 10px; letter-spacing: 1px; }
 .ad-slot { display: flex; min-height: 60px; align-items: center; justify-content: center; overflow: hidden; }
 .ad-slot iframe { max-width: 100%; border: 0; }
+/* 固定各广告位高度，防止加载时布局跳动（CLS）导致用户误点 */
+#detailTopAd { height: 60px; }
+#detailMidAd_1, #detailMidAd_2, #detailMidAd_3 { height: 250px; }
+#detailMidBanner_1, #detailMidBanner_2, #detailMidBanner_3 { height: 60px; }
+#detailBottomAd { height: 90px; }
+#downloadAdArea { height: 600px; }
+#downloadBannerArea { height: 60px; }
+.header-banner-ad { height: 50px; }
+/* native ad 明显视觉区分，防止和下载按钮混淆 */
+.article-ad-native {
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  background: repeating-linear-gradient(45deg, transparent, transparent 8px, rgba(0,0,0,0.02) 8px, rgba(0,0,0,0.02) 9px);
+}
+.article-ad-native .ad-label {
+  color: var(--accent, #c8102e);
+  font-weight: 600;
+}
 #listBottomAd { margin: 0; padding: 10px 14px 18px; }
 /* Header banner 320x50 - 只在移动端显示 */
 #headerBanner { display: none; background: var(--bg-elevated); border-bottom: 1px solid var(--border); padding: 6px; text-align: center; }
@@ -436,7 +454,7 @@ mark { padding: 0 2px; border-radius: 3px; background: var(--highlight); color: 
 }
 /* 728x90 大横版底部广告 */
 .article-ad[data-ad-container="bottom"] { border-top-width: 2px; padding-top: 18px; }
-.pdf-card { margin: 30px 0; padding: 28px 20px; border: 1px solid var(--border); border-radius: 14px; background: var(--bg-elevated); text-align: center; }
+.pdf-card { margin: 30px 0 20px; padding: 24px 20px; border: 2px solid var(--accent, #c8102e); border-radius: 14px; background: var(--bg-elevated); text-align: center; position: relative; z-index: 10; box-shadow: 0 2px 8px rgba(200,16,46,0.12); }
 .pdf-icon { margin-bottom: 10px; font-size: 48px; }
 .pdf-description { margin-bottom: 20px; color: var(--text-mute); font-size: 13px; }
 .download-btn {
