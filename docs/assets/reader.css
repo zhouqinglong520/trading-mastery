@@ -411,7 +411,7 @@ a { color: inherit; }
 .article-body img { max-width: 100%; height: auto; }
 mark { padding: 0 2px; border-radius: 3px; background: var(--highlight); color: inherit; }
 .article-body input[type="checkbox"] { margin-right: 6px; accent-color: var(--accent); }
-.article-ad { margin: 26px 0; padding: 10px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); text-align: center; }
+.article-ad { margin: 26px 0; padding: 10px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); text-align: center; contain: layout paint style; }
 .ad-label { display: block; margin-bottom: 5px; color: var(--text-mute); font-size: 10px; letter-spacing: 1px; }
 .ad-slot { display: flex; min-height: 60px; align-items: center; justify-content: center; overflow: hidden; }
 .ad-slot iframe { max-width: 100%; border: 0; }
@@ -428,6 +428,11 @@ mark { padding: 0 2px; border-radius: 3px; background: var(--highlight); color: 
   border: 1px dashed var(--border);
   border-radius: 10px;
   background: repeating-linear-gradient(45deg, transparent, transparent 8px, rgba(0,0,0,0.02) 8px, rgba(0,0,0,0.02) 9px);
+  min-height: 200px;           /* 预占位，防止 CLS 跳动挤走下载按钮 */
+}
+.article-ad-native .ad-native {
+  min-height: 160px;           /* inner container 也预占位 */
+  width: 100%;
 }
 .article-ad-native .ad-label {
   color: var(--accent, #c8102e);
