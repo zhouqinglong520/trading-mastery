@@ -751,8 +751,20 @@
       var midBannerKey = isMobileAd ? 'c1aa8daa344d8dc37ddef4abb17be60b' : '07a2d13b9fb4b43646af5334ff4a60da';
       var midBannerW = isMobileAd ? 320 : 468;
       var midBannerH = isMobileAd ? 50 : 60;
-      // 构建 body：topAd + native + seg0 + [squareAd + bannerAd + seg1 + ...] + bottomAd
-      var body = adMarkup('top') + adMarkup('native');
+      // 构建 body：下载条（如有）+ topAd + native + seg0 + [squareAd + bannerAd + seg1 + ...] + bottomAd
+      var body = '';
+      if (a.downloadUrl) {
+        var dlLabel = a.docType === 'Excel笔记' ? '📥 下载 Excel'
+                   : a.docType === '原始资料' ? '📥 下载 PDF'
+                   : '📥 下载原文件';
+        var dlMeta = a.fileSize ? ' (' + escapeHtml(a.fileSize) + ')' : '';
+        body += '<div class="pdf-card">' +
+          '<a class="download-btn" href="' + escapeHtml(downloadUrl(a)) + '" target="_blank" rel="noopener noreferrer">' +
+          dlLabel + dlMeta + '</a>' +
+          '<p class="pdf-hint">💡 这是一份原始 Excel 文件，浏览器不支持在线预览，请下载后用 Excel / WPS 打开。</p>' +
+          '</div>';
+      }
+      body += adMarkup('top') + adMarkup('native');
       parts.segments.forEach(function(seg, idx) {
         body += '<div class="article-body">' + seg + '</div>';
         if (idx < parts.segments.length - 1) {
