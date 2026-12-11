@@ -751,8 +751,20 @@
       var midBannerKey = isMobileAd ? 'c1aa8daa344d8dc37ddef4abb17be60b' : '07a2d13b9fb4b43646af5334ff4a60da';
       var midBannerW = isMobileAd ? 320 : 468;
       var midBannerH = isMobileAd ? 50 : 60;
-      // 构建 body：topAd + native + seg0 + [squareAd + bannerAd + seg1 + ...] + bottomAd
-      var body = adMarkup('top') + adMarkup('native');
+      // 构建 body：下载条（如有）+ topAd + native + seg0 + [squareAd + bannerAd + seg1 + ...] + bottomAd
+      var body = '';
+      if (a.downloadUrl) {
+        var dlLabel = a.docType === 'Excel笔记' ? '📥 下载 Excel'
+                   : a.docType === '原始资料' ? '📥 下载 PDF'
+                   : '📥 下载原文件';
+        var dlMeta = a.fileSize ? ' (' + escapeHtml(a.fileSize) + ')' : '';
+        body += '<div class="pdf-card">' +
+          '<a class="download-btn" href="' + escapeHtml(downloadUrl(a)) + '" target="_blank" rel="noopener noreferrer">' +
+          dlLabel + dlMeta + '</a>' +
+          '<p class="pdf-hint">💡 这是一份原始 Excel 文件，浏览器不支持在线预览，请下载后用 Excel / WPS 打开。</p>' +
+          '</div>';
+      }
+      body += adMarkup('top') + adMarkup('native');
       parts.segments.forEach(function(seg, idx) {
         body += '<div class="article-body">' + seg + '</div>';
         if (idx < parts.segments.length - 1) {
@@ -775,8 +787,9 @@
     const pdfUrl = downloadUrl(a);           // 相对路径（给站内 iframe、下载按钮用）
     const pdfAbsoluteUrl = a.downloadUrl;    // 完整绝对 URL（给 CDN PDF.js viewer 用）
     const encodedAbsUrl = encodeURIComponent(pdfAbsoluteUrl);
-    // PDF.js viewer（CDN，自动 Range 分片加载）— 必须传完整绝对 URL
-    const pdfjsViewer = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.7.76/web/viewer.html?file=' + encodedAbsUrl;
+    // PDF.js viewer — 本地 vendor/pdfjs（GitHub release dist zip v2.16.105，
+    // 因为 npm 包和 jsDelivr CDN 都不含 standalone viewer.html）
+    const pdfjsViewer = 'vendor/pdfjs/viewer.html?file=' + encodedAbsUrl;
     const body = '<div class="pdf-card">' +
       '<div class="pdf-icon">📄</div>' +
       '<div class="pdf-description">原始 PDF / 文档资料，可在线打开或下载到本地。</div>' +
