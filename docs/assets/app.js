@@ -85,6 +85,35 @@
     setTimeout(function() { URL.revokeObjectURL(url); }, 500);
   }
 
+  /** fetch 远程 URL 然后用 Blob 强制下载（比 <a download> 更可靠，不怕 Content-Type inline） */
+  function downloadFromUrl(url, filename) {
+    fetch(url).then(function(res) {
+      if (!res.ok) throw new Error('下载失败 HTTP ' + res.status);
+      return res.blob();
+    }).then(function(blob) {
+      // 从 URL 推断 MIME
+      var mime = 'application/octet-stream';
+      if (url.toLowerCase().endsWith('.pdf')) mime = 'application/pdf';
+      else if (url.toLowerCase().endsWith('.xlsx')) mime = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+      else if (url.toLowerCase().endsWith('.xls')) mime = 'application/vnd.ms-excel';
+      else if (url.toLowerCase().endsWith('.html')) mime = 'text/html';
+      else if (url.toLowerCase().endsWith('.docx')) mime = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+      else if (url.toLowerCase().endsWith('.doc')) mime = 'application/msword';
+      downloadBlob(blob, filename, mime);
+    }).catch(function(err) {
+      console.error('downloadFromUrl failed:', err);
+      // fallback: 直接 <a> 打开
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    });
+  }
+
   /** 把标题转成安全文件名 */
   function safeFilename(title, ext) {
     return (title || 'article').replace(/[\\/:*?"<>|\r\n\t]/g, '_').slice(0, 80) + ext;
@@ -775,13 +804,19 @@
       if (a.downloadUrl || content) {
         body += '<div class="pdf-card">';
         if (a.downloadUrl) {
-          // Excel笔记 / 原始资料 PDF → 直接链到原始文件
+          // Excel笔记 / 原始资料 PDF → fetch+blob 强制下载
           var dlLabel = a.docType === 'Excel笔记' ? '📥 下载 Excel'
                      : a.docType === '原始资料' ? '📥 下载 PDF'
                      : '📥 下载原文件';
           var dlMeta = a.fileSize ? ' (' + escapeHtml(a.fileSize) + ')' : '';
-          body += '<a class="download-btn" href="' + escapeHtml(downloadUrl(a)) + '" target="_blank" rel="noopener noreferrer">' +
-            dlLabel + dlMeta + '</a>';
+          var absUrl = a.downloadUrl || '';
+          var origFn = safeFilename(a.title || a.displayTitle,
+            absUrl.toLowerCase().endsWith('.xlsx') ? '.xlsx' :
+            absUrl.toLowerCase().endsWith('.xls') ? '.xls' :
+            absUrl.toLowerCase().endsWith('.docx') ? '.docx' :
+            absUrl.toLowerCase().endsWith('.doc') ? '.doc' : '.pdf');
+          body += '<button type="button" class="download-btn" data-dl-url="' + escapeHtml(absUrl) +
+            '" data-dl-fn="' + escapeHtml(origFn) + '">' + dlLabel + dlMeta + '</button>';
         }
         // 笔记类型：额外提供 Markdown / HTML / TXT 三种格式下载
         if (content && !a.isPdf && !a.isHtml && !a.isMindmap) {
@@ -808,6 +843,12 @@
       });
       body += adMarkup('bottom');
       el.detail.innerHTML = detailShell(a, body);
+      // 绑定原始文件下载按钮（fetch+blob 强制下载 PDF/Excel/Doc）
+      el.detail.querySelectorAll('[data-dl-url]').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          downloadFromUrl(btn.dataset.dlUrl, btn.dataset.dlFn || 'file');
+        });
+      });
       // 绑定笔记下载按钮（Markdown / HTML / TXT）
       if (content && !a.isPdf && !a.isHtml && !a.isMindmap) {
         var renderedHtml = window.marked.parse(content || '');
@@ -841,13 +882,14 @@
     // PDF.js viewer — 本地 vendor/pdfjs（GitHub release dist zip v2.16.105，
     // 因为 npm 包和 jsDelivr CDN 都不含 standalone viewer.html）
     const pdfjsViewer = 'vendor/pdfjs/viewer.html?file=' + encodedAbsUrl;
+    var dlFn = safeFilename(a.title || a.displayTitle, '.pdf');
     const body = '<div class="pdf-card">' +
       '<div class="pdf-icon">📄</div>' +
       '<div class="pdf-description">原始 PDF / 文档资料，可在线打开或下载到本地。</div>' +
       adMarkup('pdfTop') +
       '<div class="pdf-toolbar">' +
-        '<a class="download-btn" href="' + escapeHtml(pdfUrl) + '" target="_blank" rel="noopener noreferrer">📥 下载 PDF' +
-        (a.fileSize ? '<span class="pdf-size">(' + escapeHtml(a.fileSize) + ')</span>' : '') + '</a>' +
+        '<button type="button" class="download-btn" data-dl-url="' + escapeHtml(pdfAbsoluteUrl) + '" data-dl-fn="' + escapeHtml(dlFn) + '">📥 下载 PDF' +
+        (a.fileSize ? '<span class="pdf-size">(' + escapeHtml(a.fileSize) + ')</span>' : '') + '</button>' +
         '<button class="pdf-tab active" data-mode="preview">📖 在线预览</button>' +
         '<button class="pdf-tab" data-mode="native">🌐 原生查看</button>' +
       '</div>' +
@@ -863,6 +905,12 @@
       '<p class="pdf-hint">💡 PDF.js 预览使用 Range 分片加载，首次只需下载当前页数据。大文件加载可能需要一点时间。</p>' +
       '</div>';
     el.detail.innerHTML = detailShell(a, body, { progress: false });
+    // 下载按钮 fetch+blob 绑定
+    el.detail.querySelectorAll('[data-dl-url]').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        downloadFromUrl(btn.dataset.dlUrl, btn.dataset.dlFn || 'file');
+      });
+    });
     // tab 切换
     el.detail.querySelectorAll('.pdf-tab').forEach(btn => {
       btn.addEventListener('click', () => {
