@@ -236,6 +236,23 @@
     return a.displayTitle || a.title;
   }
 
+  function formatDate(dateStr) {
+    if (!dateStr) return '';
+    // 支持 "2026-12-12 18:00:00 +0800" 或 ISO 格式
+    const m = dateStr.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (!m) return '';
+    const today = new Date();
+    const d = new Date(parseInt(m[1]), parseInt(m[2]) - 1, parseInt(m[3]));
+    const today0 = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    const diffDays = Math.round((today0 - d) / 86400000);
+    const mmdd = m[2] + '-' + m[3];
+    if (diffDays === 0) return '今天';
+    if (diffDays === 1) return '昨天';
+    if (diffDays < 7) return diffDays + '天前';
+    if (diffDays < 365) return mmdd;
+    return m[1] + '-' + mmdd;
+  }
+
   function categoryName(a) {
     return CAT_BY_ID.get(a.category)?.name || '';
   }
@@ -401,18 +418,19 @@
 
   function scopedArticles() {
     let arts = ARTICLES;
-    if (state.latestOnly) {
-      arts = [...arts].sort((a, b) => {
-        const da = a.date ? new Date(a.date).getTime() : 0;
-        const db = b.date ? new Date(b.date).getTime() : 0;
-        return db - da;
-      }).slice(0, 20);
-    } else if (state.favoritesOnly) {
+    if (state.favoritesOnly) {
       arts = arts.filter(a => favorites.has(a.id));
     } else if (state.cat) {
       arts = arts.filter(a => a.category === state.cat);
       if (state.sub) arts = arts.filter(a => a.subcategory === state.sub);
     }
+    // 所有列表都按 date 倒序（最新在前）
+    arts = [...arts].sort((a, b) => {
+      const da = a.date ? new Date(a.date).getTime() : 0;
+      const db = b.date ? new Date(b.date).getTime() : 0;
+      return db - da;
+    });
+    if (state.latestOnly) arts = arts.slice(0, 20);
     return arts;
   }
 
@@ -451,11 +469,13 @@
       let html = '';
       shown.forEach(a => {
         const snippet = state.searchSnippets.get(a.id) || a.excerpt || (a.isHtml ? '点击打开可视化交互页面' : a.isPdf ? '原始 PDF / 文档资料' : '');
+        const dateText = a.date ? formatDate(a.date) : '';
         html += '<button type="button" class="note-item' + (state.activeId === a.id ? ' active' : '') + '" data-id="' + escapeHtml(a.id) + '"' +
           ' aria-label="' + escapeHtml(titleOf(a) + '，' + tagText(a)) + '">' +
           '<span class="note-title"><span class="note-tag ' + tagClass(a) + '">' + tagText(a) + '</span>' +
           '<span class="note-title-text">' + highlight(titleOf(a)) + '</span></span>' +
           (snippet ? '<span class="note-preview">' + highlight(snippet) + '</span>' : '') +
+          (dateText ? '<span class="note-date">' + dateText + '</span>' : '') +
           '</button>';
       });
       el.listContent.innerHTML = html;

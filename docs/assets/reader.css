@@ -252,9 +252,11 @@ a { color: inherit; }
 #listCount { flex-shrink: 0; color: var(--text-mute); font-size: 11px; }
 #listContent { min-height: 80px; }
 .note-item {
+  position: relative;
   display: block;
   width: 100%;
   padding: 12px 15px;
+  padding-right: 68px;
   border: 0;
   border-bottom: 1px solid var(--border);
   border-left: 3px solid transparent;
@@ -295,6 +297,21 @@ a { color: inherit; }
   -webkit-line-clamp: 2;
 }
 .note-item.active .note-preview { color: var(--text-soft); }
+.note-date {
+  position: absolute;
+  top: 12px;
+  right: 15px;
+  flex-shrink: 0;
+  color: var(--text-mute);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4;
+  background: var(--bg-subtle);
+  padding: 2px 7px;
+  border-radius: 9px;
+  white-space: nowrap;
+}
+[data-theme="dark"] .note-date { background: var(--bg-elevated); }
 .list-empty { padding: 48px 24px; color: var(--text-mute); text-align: center; font-size: 13px; }
 .list-empty button { margin-top: 14px; padding: 6px 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg-elevated); color: var(--accent); cursor: pointer; }
 .load-more {
