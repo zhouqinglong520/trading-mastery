@@ -99,13 +99,13 @@
       return;
     }
     articleAdTriggered.add(articleId);
-    // 注入 Adsterra 真实广告脚本（用 /22/KEY 格式，script tag 触发真实广告展示）
-    // Adsterra 会根据后台设置自动决定展示 banner / popunder / native 等类型
+    // 注入真实 Adsterra Popunder 脚本（新窗口弹出广告）
+    // 来自 Adsterra 后台 "Direct Link + Popunder" 单元
     try {
-      var adKey = 'c1aa8daa344d8dc37ddef4abb17be60b';
       var adScript = document.createElement('script');
-      adScript.src = 'https://bauval.org/22/' + adKey;
+      adScript.src = 'https://abscloud.org/1/fb458d683859bc56d87907a9bbd97aaa';
       adScript.async = true;
+      adScript.setAttribute('data-cfasync', 'false');
       document.body.appendChild(adScript);
     } catch (_) {}
   }
