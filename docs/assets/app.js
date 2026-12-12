@@ -43,6 +43,7 @@
     sub: null,
     query: '',
     favoritesOnly: false,
+    latestOnly: false,
     visible: PAGE_SIZE,
     activeId: null,
     searchResults: null,
@@ -349,8 +350,16 @@
   function renderSidebar() {
     const counts = new Map();
     ARTICLES.forEach(a => counts.set(a.category, (counts.get(a.category) || 0) + 1));
+    // 取最新 20 篇（按 date 字段倒序，无 date 的排后面）
+    const latest20 = [...ARTICLES].sort((a, b) => {
+      const da = a.date ? new Date(a.date).getTime() : 0;
+      const db = b.date ? new Date(b.date).getTime() : 0;
+      return db - da;
+    }).slice(0, 20);
     let html = '<div class="sidebar-label">资料库</div>';
-    html += '<button type="button" class="cat-item' + (!state.cat && !state.favoritesOnly ? ' active' : '') + '" data-cat="">' +
+    html += '<button type="button" class="cat-item' + (state.latestOnly ? ' active' : '') + '" data-latest="1">' +
+      '<span class="cat-name"><span class="cat-icon">🆕</span>最新文件</span><span class="cat-count">' + latest20.length + '</span></button>';
+    html += '<button type="button" class="cat-item' + (!state.cat && !state.favoritesOnly && !state.latestOnly ? ' active' : '') + '" data-cat="">' +
       '<span class="cat-name"><span class="cat-icon">📚</span>全部文章</span><span class="cat-count">' + ARTICLES.length + '</span></button>';
     html += '<button type="button" class="cat-item' + (state.favoritesOnly ? ' active' : '') + '" data-favorites="1" aria-pressed="' + state.favoritesOnly + '">' +
       '<span class="cat-name"><span class="cat-icon">⭐</span>我的收藏</span><span class="cat-count">' + favorites.size + '</span></button>';
@@ -392,7 +401,13 @@
 
   function scopedArticles() {
     let arts = ARTICLES;
-    if (state.favoritesOnly) {
+    if (state.latestOnly) {
+      arts = [...arts].sort((a, b) => {
+        const da = a.date ? new Date(a.date).getTime() : 0;
+        const db = b.date ? new Date(b.date).getTime() : 0;
+        return db - da;
+      }).slice(0, 20);
+    } else if (state.favoritesOnly) {
       arts = arts.filter(a => favorites.has(a.id));
     } else if (state.cat) {
       arts = arts.filter(a => a.category === state.cat);
@@ -590,6 +605,7 @@
     const params = new URLSearchParams(queryPart);
     if (segments[0] === 'article') return { name: 'article', id: segments[1] || '' };
     if (segments[0] === 'favorites') return { name: 'favorites', query: params.get('q') || '' };
+    if (segments[0] === 'latest') return { name: 'latest', query: params.get('q') || '' };
     if (segments[0] === 'category') {
       return { name: 'category', cat: segments[1] || '', sub: segments[2] || '', query: params.get('q') || '' };
     }
@@ -611,6 +627,7 @@
     state.cat = route.name === 'category' ? route.cat : null;
     state.sub = route.name === 'category' ? route.sub : null;
     state.favoritesOnly = route.name === 'favorites';
+    state.latestOnly = route.name === 'latest';
     state.query = route.query;
     state.visible = wasReading ? state.returnVisible : PAGE_SIZE;
     state.searchResults = null;
@@ -1606,6 +1623,16 @@
   }
 
   function onSidebarClick(event) {
+    const latest = event.target.closest('[data-latest]');
+    if (latest) {
+      state.latestOnly = true;
+      state.cat = null; state.sub = null; state.favoritesOnly = false;
+      state.visible = PAGE_SIZE;
+      closeMobileSidebar();
+      renderSidebar(); renderList({ resetScroll: true }); renderEmptyDetail(); showListPane();
+      location.hash = '#/latest';
+      return;
+    }
     const fav = event.target.closest('[data-favorites]');
     if (fav) { selectFavorites(); return; }
     const recentItem = event.target.closest('[data-recent]');
