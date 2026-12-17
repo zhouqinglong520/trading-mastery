@@ -1,0 +1,10 @@
+# Trae temp share packages
+.trae-html-share-packages/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Node
+node_modules/
+*.log
