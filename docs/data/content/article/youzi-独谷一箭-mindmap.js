@@ -1,0 +1,1 @@
+window.ARTICLE_CONTENT=window.ARTICLE_CONTENT||{};Object.assign(window.ARTICLE_CONTENT,{"youzi-独谷一箭-mindmap":"# 独谷一箭心法 - 思维导图\r\n\r\n## 核心：赚钱效应的精髓\r\n\r\n### 一、赚钱效应识别\r\n- 涨停效应（板块涨停增加）\r\n- 连板效应（高度提升）\r\n- 跟风效应（龙头涨跟风跟）\r\n- 持续性（第二天还能涨）\r\n\r\n### 二、赚钱效应消失信号\r\n- 龙头开板\r\n- 跟风不跟\r\n- 炸板率上升\r\n- 连板高度下降\r\n\r\n### 三、操作铁律\r\n1. 有赚钱效应 → 做多\r\n2. 无赚钱效应 → 空仓\r\n3. 只在赚钱效应市场操作\r\n"});
