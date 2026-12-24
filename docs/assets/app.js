@@ -1019,54 +1019,15 @@
 
   async function renderMindmap(a, token) {
     const trader = subcategoryName(a);
-    state.mindmapQuery = '';
-    const fnTitle = safeFilename(trader, '');
-    const body = '<div class="pdf-card mindmap-download-bar">' +
-      '<button type="button" class="download-btn" data-mm-dl-json="' + escapeHtml(fnTitle) + '">📥 下载脑图 JSON</button>' +
-      '<button type="button" class="download-btn" data-mm-dl-svg="' + escapeHtml(fnTitle) + '">🖼️ 下载 SVG 图片</button>' +
-      '<p class="pdf-hint">💡 脑图支持两种格式：JSON 数据可导入 XMind / ProcessOn 等工具，SVG 图片可直接查看或嵌入文档。</p>' +
+    // 方案A：iframe 嵌入 markmap 交互式思维导图
+    const mmUrl = 'mindmaps/mindmap-' + encodeURIComponent(trader) + '-markmap.html';
+    const body = '<div class="mindmap-iframe-shell" style="width:100%;height:75vh;min-height:550px;border:none;border-radius:8px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,0.1);">' +
+      '<iframe src="' + escapeHtml(mmUrl) + '" style="width:100%;height:100%;border:none;" allowfullscreen></iframe>' +
       '</div>' +
-      '<div class="mindmap-shell">' +
-      '<div class="mindmap-toolbar">' +
-        '<input class="mindmap-search" id="mindmapSearch" type="search" placeholder="筛选章节…" aria-label="筛选思维导图章节">' +
-        '<button type="button" data-action="mm-expand">📂 全展开</button>' +
-        '<button type="button" data-action="mm-collapse">📁 全折叠</button>' +
-        '<button type="button" data-action="mm-fit">📐 适应</button>' +
-        '<span class="mm-zoom-info" id="mmZoomInfo">100%</span>' +
-      '</div>' +
-      '<div class="mindmap-canvas-wrap"><svg id="mindmapSvg"></svg></div>' +
-    '</div>';
+      '<p class="pdf-hint" style="padding:8px 16px;text-align:center;color:#888;font-size:13px;">💡 交互式思维导图：点击节点可折叠/展开，支持缩放拖动。此图由 markmap 引擎渲染。</p>';
     el.detail.innerHTML = detailShell(a, body);
     updateFontLabel();
-    try {
-      await loadMindmap(trader);
-      if (token !== state.articleToken) return;
-      state.mindmapData = mindmapDataCache.get(trader);
-      initMindmapSvg();
-      // 绑定脑图下载按钮（JSON / SVG）
-      document.querySelectorAll('[data-mm-dl-json], [data-mm-dl-svg]').forEach(function(btn) {
-        btn.addEventListener('click', function() {
-          var title = btn.getAttribute('data-mm-dl-json') || btn.getAttribute('data-mm-dl-svg') || 'mindmap';
-          var doDl = function() {
-            if (btn.hasAttribute('data-mm-dl-json')) {
-              downloadBlob(JSON.stringify(state.mindmapData, null, 2), safeFilename(title, '_mindmap.json'), 'application/json;charset=utf-8');
-            } else if (btn.hasAttribute('data-mm-dl-svg')) {
-              var svg = document.getElementById('mindmapSvg');
-              if (svg) {
-                var serializer = new XMLSerializer();
-                downloadBlob(serializer.serializeToString(svg), safeFilename(title, '_mindmap.svg'), 'image/svg+xml;charset=utf-8');
-              }
-            }
-          };
-          triggerAdThenDownload(a.id, doDl);
-        });
-      });
-      finishArticleRender(a);
-    } catch (_) {
-      if (token !== state.articleToken) return;
-      const wrap = document.querySelector('.mindmap-canvas-wrap');
-      if (wrap) wrap.innerHTML = '<div class="mm-empty">思维导图加载失败，请检查网络后重试。</div>';
-    }
+    finishArticleRender(a);
   }
 
   // ===== SVG 脑图渲染引擎 =====
