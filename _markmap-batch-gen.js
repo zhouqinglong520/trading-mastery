@@ -60,7 +60,6 @@ body {
 <body>
 <div class="header">
   <h1>🧠 ${title}</h1>
-  <a href="../index.html" class="back-btn">← 返回首页</a>
 </div>
 
 <div class="markmap">
