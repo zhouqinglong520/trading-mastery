@@ -1020,7 +1020,7 @@
   async function renderMindmap(a, token) {
     const trader = subcategoryName(a);
     // 方案A：iframe 嵌入 markmap 交互式思维导图
-    const mmUrl = 'mindmaps/mindmap-' + encodeURIComponent(trader) + '-markmap.html';
+    const mmUrl = 'mindmaps/mindmap-' + encodeURIComponent(trader) + '-markmap.html?v=' + Date.now();
     const body = '<div class="mindmap-iframe-shell" style="width:100%;height:75vh;min-height:550px;border:none;border-radius:8px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,0.1);">' +
       '<iframe src="' + escapeHtml(mmUrl) + '" style="width:100%;height:100%;border:none;" allowfullscreen></iframe>' +
       '</div>' +
