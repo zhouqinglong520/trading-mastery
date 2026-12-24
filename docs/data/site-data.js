@@ -596,10 +596,10 @@ window.siteData = {
       "content": "",
       "isMindmap": false,
       "docType": "笔记",
-      "displayTitle": "ASKING（邱宝裕）心法 - A股之神",
-      "excerpt": "ASKING（邱宝裕）心法 A股之神 核心宗旨 ：只做超强势股的追涨和守株待兔。等待需要绝对的耐心，发现需要经验来确认，跟随则是最次要的买入动作了！ 第1章：ASKING简介与成长历程 1.1 个人背景 真名 ：邱宝裕 网名 ：ASKING（A股之神） 出生年代 ：1970年代 籍贯 ：福建福州 入市时间 ：1994年 初始资金 ：10几万（借的，一分半利息，他妈帮他借的） 当",
+      "displayTitle": "ASKING心法 - 深化版学习笔记",
+      "excerpt": "只做超强势股的追涨和守株待兔、龙头三要素、情绪五阶段、仓位矩阵、三级止损",
       "hasContent": true,
-      "date": "2025-06-01 12:00:00 +0800"
+      "date": "2026-12-25 12:00:00 +0800"
     },
     {
       "id": "youzi-ASKING-mindmap",
@@ -609,10 +609,10 @@ window.siteData = {
       "content": "",
       "isMindmap": true,
       "docType": "思维导图",
-      "displayTitle": "ASKING · 思维导图",
-      "excerpt": "【思维导图文件，请下载查看】",
+      "displayTitle": "ASKING心法 - 深化版思维导图",
+      "excerpt": "交互式markmap思维导图：龙头战法、情绪周期、仓位管理、止损体系",
       "hasContent": true,
-      "date": "2025-06-01 12:00:00 +0800"
+      "date": "2026-12-25 12:00:00 +0800"
     },
     {
       "id": "youzi-ASKING-深度研读报告",
@@ -622,10 +622,10 @@ window.siteData = {
       "content": "",
       "isMindmap": false,
       "docType": "笔记",
-      "displayTitle": "ASKING（邱宝裕）心法 - 深度研读报告",
+      "displayTitle": "ASKING心法 - 深化版深度研读报告",
       "excerpt": "ASKING（邱宝裕）心法 深度研读报告 研读目标 ：深入剖析ASKING的交易体系，提取可执行的细节规则，完善个人交易体系 研读方法 ：逐章精读 + 提取核心要点 + 对比分析 + 实战映射 完成标准 ：能够用ASKING的方法识别龙头、把握买点、执行止损 一、核心思想深度解析 1.1 对市场的理解力（最核心能力） 原话 ： \"等待需要绝对的耐心，发现需要经验来确认，跟随则是",
       "hasContent": true,
-      "date": "2025-06-01 12:00:00 +0800"
+      "date": "2026-12-25 12:00:00 +0800"
     },
     {
       "id": "youzi-丁一熊-学习笔记",
@@ -649,9 +649,9 @@ window.siteData = {
       "isMindmap": true,
       "docType": "思维导图",
       "displayTitle": "丁一熊 · 思维导图",
-      "excerpt": "【思维导图文件，请下载查看】",
+      "excerpt": "9章完整体系：哲学根基、情绪周期模型、龙头战法、仓位矩阵、三级止损、实战案例、检查清单",
       "hasContent": true,
-      "date": "2025-06-01 12:00:00 +0800"
+      "date": "2026-12-25 12:00:00 +0800"
     },
     {
       "id": "youzi-丁一熊-深度研读报告",
