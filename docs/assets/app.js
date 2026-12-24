@@ -298,7 +298,7 @@
   function loadContentCategory(category) {
     if (loadedContentCategories.has(category)) return Promise.resolve();
     if (contentPromises.has(category)) return contentPromises.get(category);
-    const src = 'data/content/' + encodeURIComponent(category) + '.js?v=20261207';
+    const src = 'data/content/' + encodeURIComponent(category) + '.js?v=20261225e';
     const promise = loadScript(src, new Map()).then(() => {
       if (!window.ARTICLE_CONTENT) throw new Error('正文数据不完整：' + category);
       loadedContentCategories.add(category);
@@ -314,7 +314,7 @@
     }
     const key = 'article:' + a.id;
     if (!contentPromises.has(key)) {
-      const src = 'data/content/article/' + encodeURIComponent(a.id) + '.js?v=20261207';
+      const src = 'data/content/article/' + encodeURIComponent(a.id) + '.js?v=20261225e';
       const promise = loadScript(src, new Map()).then(() => {
         if (!window.ARTICLE_CONTENT || !Object.prototype.hasOwnProperty.call(window.ARTICLE_CONTENT, a.id)) {
           throw new Error('正文加载失败：' + a.id);
@@ -855,7 +855,7 @@
       if (window.marked && window.marked.parse) {
         window.marked.setOptions({ gfm: true, breaks: false });
       }
-      if (!window.marked) await loadScript('vendor/marked.min.js?v=20261207', scriptPromises);
+      if (!window.marked) await loadScript('vendor/marked.min.js?v=20261225e', scriptPromises);
       if (token !== state.articleToken) return;
       let html = window.marked.parse(content || '');
       if (a.displayTitle !== a.title) {
@@ -1294,7 +1294,7 @@
 
   function loadMindmap(trader) {
     if (mindmapPromises.has(trader)) return mindmapPromises.get(trader);
-    const promise = loadScript('mindmaps/data/' + encodeURIComponent(trader) + '.js?v=20261207', new Map()).then(() => {
+    const promise = loadScript('mindmaps/data/' + encodeURIComponent(trader) + '.js?v=20261225e', new Map()).then(() => {
       if (!window.MINDMAP_DATA || !window.MINDMAP_DATA.name) throw new Error('思维导图数据缺失');
       mindmapDataCache.set(trader, window.MINDMAP_DATA);
     });
@@ -1379,7 +1379,7 @@
     const link = document.createElement('link');
     link.rel = 'prefetch';
     link.as = 'script';
-    link.href = 'data/content/article/' + encodeURIComponent(id) + '.js?v=20261207';
+    link.href = 'data/content/article/' + encodeURIComponent(id) + '.js?v=20261225e';
     document.head.appendChild(link);
   }
 

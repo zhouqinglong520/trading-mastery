@@ -1,1 +1,2 @@
+window.ARTICLE_CONTENT = window.ARTICLE_CONTENT || {};
 window.ARTICLE_CONTENT=window.ARTICLE_CONTENT||{};Object.assign(window.ARTICLE_CONTENT,{"youzi-落升-mindmap":"# 落升心法 - 思维导图\r\n\r\n## 核心：江南神鹰快准狠\r\n\r\n### 一、熊市选股三原则\r\n- 抗跌（大盘跌它不跌）\r\n- 有题材（政策/业绩/事件）\r\n- 量能好（缩量跌放量涨）\r\n\r\n### 二、熊市操作铁律\r\n- 仓位 ≤ 30%\r\n- 超短线 2-5 天\r\n- 跌破 5 日线止损\r\n- 冲高就走不贪婪\r\n\r\n### 三、快准狠含义\r\n- 快：发现机会立即动手\r\n- 准：选准反弹预期标的\r\n- 狠：止损果断不幻想\r\n"});
