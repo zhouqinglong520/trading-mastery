@@ -76,42 +76,44 @@ ${safe}
 
 // ---------- 格式1: FreeMind XML → Markdown ----------
 function xmlToMarkdown(xml) {
-  // 简单解析：找第一个 <node TEXT="..."> 作为根
-  const rootMatch = xml.match(/<node\s+TEXT="([^"]*)"[^>]*>/);
-  if (!rootMatch) return null;
-
   const lines = [];
-  let minIndent = 0;
-
-  // 按行解析，统计 <node 出现次数作为层级
-  const nodeRegex = /<node\s+TEXT="([^"]*)"[^>]*>/g;
-  let match;
-  let depth = 0;
   const stack = [];
+  let rootFound = false;
 
-  // 用栈方式遍历：遇到 <node 入栈，遇到 </node> 出栈
   const tokenRegex = /<node\s+TEXT="([^"]*)"[^>]*>|<\/node>/g;
   let m;
   while ((m = tokenRegex.exec(xml)) !== null) {
     if (m[1] !== undefined) {
-      // 开始节点
-      const text = m[1].replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/\*\*/g, '');
+      const text = m[1]
+        .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+        .replace(/&quot;/g, '"').replace(/\*\*/g, '').trim();
+      if (!text) { stack.push(''); continue; }
+
       const level = stack.length;
       stack.push(text);
-      // 根节点用 #，子节点按层级
-      if (level === 0) {
+
+      // 判断文本类型
+      const isChapter = /^第\d+章/.test(text) || /^附录/.test(text);
+      const isSection = /^\d+\.\d+\s/.test(text) || /^学习概览/.test(text);
+
+      if (!rootFound) {
         lines.push(`# ${text}`);
-      } else if (level <= 6) {
-        lines.push(`${'#'.repeat(level + 1)} ${text}`);
+        rootFound = true;
+      } else if (isChapter) {
+        lines.push(`## ${text}`);
+      } else if (isSection) {
+        lines.push(`### ${text}`);
+      } else if (level <= 2) {
+        lines.push(`## ${text}`);
       } else {
+        // 三级及更深 → 统一为单层列表项（不嵌套）
         lines.push(`- ${text}`);
       }
     } else {
-      // 结束节点
       stack.pop();
     }
   }
-  return lines.join('\n');
+  return lines.length > 0 ? lines.join('\n') : null;
 }
 
 // ---------- 格式2: Markdown 标题（直接用，去掉代码块包裹）----------
