@@ -1,2 +1,2 @@
 window.ARTICLE_CONTENT = window.ARTICLE_CONTENT || {};
-window.ARTICLE_CONTENT=window.ARTICLE_CONTENT||{};Object.assign(window.ARTICLE_CONTENT,{"youzi-明王-mindmap":"【思维导图文件，请下载查看】"});
+window.ARTICLE_CONTENT["youzi-明王-mindmap"] = "# 明王心法\n## 核心哲学\n- 熊市生存，机动劫掠\n## 关键要点\n- 妖股看山东，强势看古北，首板看交长\n- 砸盘看老哥，独食看佛山，格局看养家\n- 低吸看帮主，潜伏看瑞仙，割肉看荣超\n- 高位看金田，转折看孙哥\n- 游资如游牧民族，基金如农耕民族\n- 保持独立个性，吸取基金优点\n## 一句话心法\n- 熊市生存，机动劫掠\n";

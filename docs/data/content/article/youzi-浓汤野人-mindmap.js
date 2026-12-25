@@ -1,2 +1,2 @@
 window.ARTICLE_CONTENT = window.ARTICLE_CONTENT || {};
-window.ARTICLE_CONTENT=window.ARTICLE_CONTENT||{};Object.assign(window.ARTICLE_CONTENT,{"youzi-浓汤野人-mindmap":"【思维导图文件，请下载查看】"});
+window.ARTICLE_CONTENT["youzi-浓汤野人-mindmap"] = "# 浓汤野人心法\n## 核心哲学\n- 棉花之战，期货传奇\n## 关键要点\n- 600万到28亿的棉花之战\n- 期货市场的传奇\n- 趋势跟踪是核心\n- 仓位管理是生存之本\n- 心态控制是盈利之源\n- 纪律是成功的保证\n## 一句话心法\n- 棉花之战，期货传奇\n";

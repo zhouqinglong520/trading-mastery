@@ -1,2 +1,2 @@
 window.ARTICLE_CONTENT = window.ARTICLE_CONTENT || {};
-window.ARTICLE_CONTENT=window.ARTICLE_CONTENT||{};Object.assign(window.ARTICLE_CONTENT,{"youzi-瑞鹤仙-mindmap":"【思维导图文件，请下载查看】"});
+window.ARTICLE_CONTENT["youzi-瑞鹤仙-mindmap"] = "# 瑞鹤仙心法\n## 核心哲学\n- 潜伏是一种艺术\n## 关键要点\n- 133756字符干货合集\n- 潜伏是瑞鹤仙的特色\n- 淘县大师传\n- 深度研究市场\n- 耐心等待机会\n- 一击必中\n## 一句话心法\n- 潜伏是一种艺术\n";

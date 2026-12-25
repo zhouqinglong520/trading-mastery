@@ -1,2 +1,2 @@
 window.ARTICLE_CONTENT = window.ARTICLE_CONTENT || {};
-window.ARTICLE_CONTENT=window.ARTICLE_CONTENT||{};Object.assign(window.ARTICLE_CONTENT,{"youzi-92科比-mindmap":"【思维导图文件，请下载查看】"});
+window.ARTICLE_CONTENT["youzi-92科比-mindmap"] = "# 92科比心法\n## 核心哲学\n- 大道无形，买入即是赚钱的点\n## 关键要点\n- 半年度实盘赛第三名\n- 模式不固定：低吸、追涨、打板、首板、1进2、龙头、低吸科创\n- 情绪周期四阶段：低位震荡→主升→高位震荡→主跌\n- 高低切模式：龙头见顶杀高位时，布局低位新题材\n- 主升阶段：敢于在分歧时介入龙头\n- 高位震荡：轻仓应对，不建议博弈穿越\n- 主跌阶段：第一天杀跌恐怖，第二天尾盘找买点，第三天情绪修复\n## 一句话心法\n- 大道无形，买入即是赚钱的点\n";

@@ -1,2 +1,2 @@
 window.ARTICLE_CONTENT = window.ARTICLE_CONTENT || {};
-window.ARTICLE_CONTENT=window.ARTICLE_CONTENT||{};Object.assign(window.ARTICLE_CONTENT,{"youzi-小鳄鱼-mindmap":"【思维导图文件，请下载查看】"});
+window.ARTICLE_CONTENT["youzi-小鳄鱼-mindmap"] = "# 小鳄鱼心法\n## 核心哲学\n- 90后游资代表，超短核心\n## 关键要点\n- 2011年大四携数万元入市\n- 2013年末资产近2000万\n- 2014年从2000万到7000万\n- 2015年牛市资产过亿\n- 认认真真经历股票跌涨\n- 经验很重要，羡慕二级市场大佬\n## 一句话心法\n- 90后游资代表，超短核心\n";

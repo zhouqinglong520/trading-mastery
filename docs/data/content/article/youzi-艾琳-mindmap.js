@@ -1,2 +1,2 @@
 window.ARTICLE_CONTENT = window.ARTICLE_CONTENT || {};
-window.ARTICLE_CONTENT=window.ARTICLE_CONTENT||{};Object.assign(window.ARTICLE_CONTENT,{"youzi-艾琳-mindmap":"【思维导图文件，请下载查看】"});
+window.ARTICLE_CONTENT["youzi-艾琳-mindmap"] = "# 艾琳心法\n## 核心哲学\n- 抓大放小，系统交易\n## 关键要点\n- 2010年6月开帖，8月开始系统操作\n- 至2011年6月盈利200%\n- 操作对象：股指期货主力合约\n- 操作周期：日内\n- 目标：抓大放小，抓住所有日内单边行情\n- 开仓：每天最多两次，首仓上午10-10:30\n## 一句话心法\n- 抓大放小，系统交易\n";

@@ -1,2 +1,2 @@
 window.ARTICLE_CONTENT = window.ARTICLE_CONTENT || {};
-window.ARTICLE_CONTENT=window.ARTICLE_CONTENT||{};Object.assign(window.ARTICLE_CONTENT,{"youzi-万法归宗-mindmap":"【思维导图文件，请下载查看】"});
+window.ARTICLE_CONTENT["youzi-万法归宗-mindmap"] = "# 万法归宗心法\n## 核心哲学\n- 市场永远是对的，不要预测，只跟随\n## 关键要点\n- 市场永远是对的，错的是自己的判断\n- 不要预测市场，只跟随市场走势\n- 顺势而为，逆势者亡\n- 截断亏损，让利润奔跑\n- 仓位管理是生存之本\n- 纪律是交易的生命线\n## 一句话心法\n- 市场永远是对的，不要预测，只跟随\n";

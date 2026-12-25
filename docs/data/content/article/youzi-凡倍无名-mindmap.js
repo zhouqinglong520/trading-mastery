@@ -1,2 +1,2 @@
 window.ARTICLE_CONTENT = window.ARTICLE_CONTENT || {};
-window.ARTICLE_CONTENT=window.ARTICLE_CONTENT||{};Object.assign(window.ARTICLE_CONTENT,{"youzi-凡倍无名-mindmap":"【思维导图文件，请下载查看】"});
+window.ARTICLE_CONTENT["youzi-凡倍无名-mindmap"] = "# 凡倍无名心法\n## 核心哲学\n- 超短是一门综合艺术\n## 关键要点\n- 146页超短百科全书\n- 超短需要综合能力：技术+心态+资金管理\n- 情绪周期是超短的核心\n- 龙头战法是超短的利器\n- 止损是超短的生命线\n- 复盘是超短的进阶之路\n## 一句话心法\n- 超短是一门综合艺术\n";

@@ -1,2 +1,2 @@
 window.ARTICLE_CONTENT = window.ARTICLE_CONTENT || {};
-window.ARTICLE_CONTENT=window.ARTICLE_CONTENT||{};Object.assign(window.ARTICLE_CONTENT,{"youzi-令胡冲-mindmap":"【思维导图文件，请下载查看】"});
+window.ARTICLE_CONTENT["youzi-令胡冲-mindmap"] = "# 令胡冲心法\n## 核心哲学\n- 实盘是检验真理的唯一标准\n## 关键要点\n- 实盘贴问答整理，115702字符\n- 从实盘中学习，从错误中成长\n- 每天复盘，每天总结\n- 建立自己的交易系统\n- 严格执行止损纪律\n- 心态控制比技术更重要\n## 一句话心法\n- 实盘是检验真理的唯一标准\n";

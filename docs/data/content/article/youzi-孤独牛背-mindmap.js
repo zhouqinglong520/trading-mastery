@@ -1,2 +1,2 @@
 window.ARTICLE_CONTENT = window.ARTICLE_CONTENT || {};
-window.ARTICLE_CONTENT=window.ARTICLE_CONTENT||{};Object.assign(window.ARTICLE_CONTENT,{"youzi-孤独牛背-mindmap":"【思维导图文件，请下载查看】"});
+window.ARTICLE_CONTENT["youzi-孤独牛背-mindmap"] = "# 孤独牛背心法\n## 核心哲学\n- 控制回撤是生存之本\n## 关键要点\n- 超短梦想系列之控制回撤篇\n- 回撤是最大的敌人\n- 控制回撤比追求收益更重要\n- 严格止损，不抱幻想\n- 仓位管理是控制回撤的核心\n- 孤独是超短的常态\n## 一句话心法\n- 控制回撤是生存之本\n";

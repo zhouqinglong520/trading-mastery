@@ -1,2 +1,2 @@
 window.ARTICLE_CONTENT = window.ARTICLE_CONTENT || {};
-window.ARTICLE_CONTENT=window.ARTICLE_CONTENT||{};Object.assign(window.ARTICLE_CONTENT,{"youzi-徐翔-mindmap":"【思维导图文件，请下载查看】"});
+window.ARTICLE_CONTENT["youzi-徐翔-mindmap"] = "# 徐翔心法\n## 核心哲学\n- 涨停板敢死队总舵主\n## 关键要点\n- 17岁带3万入市，18岁放弃高考专心投资\n- 宁波涨停板敢死队总舵主\n- 个人资产40亿\n- 泽熙瑞金1号2012年收益25.20%\n- 对股市很有天分\n- 低调，基本不接受媒体采访\n## 一句话心法\n- 涨停板敢死队总舵主\n";

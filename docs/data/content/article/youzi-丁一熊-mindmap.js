@@ -1,2 +1,2 @@
 window.ARTICLE_CONTENT = window.ARTICLE_CONTENT || {};
-window.ARTICLE_CONTENT=window.ARTICLE_CONTENT||{};Object.assign(window.ARTICLE_CONTENT,{"youzi-丁一熊-mindmap":"【思维导图文件，请下载查看】"});
+window.ARTICLE_CONTENT["youzi-丁一熊-mindmap"] = "# 丁一熊心法\n## 核心哲学\n- 牛熊交替是自然规律，调整意味着节制和萌芽更新\n## 关键要点\n- 市场总会牛熊交替，周期循环，这是自然规律\n- 调整本身就意味着节制、消化和萌芽更新\n- 从来没有利益集团想调整，但规律的力量阻挡不住\n- 往往矫枉过正，因为趋势存在惯性\n- 熊市基调：只要是跌势，就该跑，止损也跑\n- 机会可以失去，有本钱在，机会就在\n- 大不了一空了之，有什么了不起\n## 一句话心法\n- 牛熊交替是自然规律，调整意味着节制和萌芽更新\n";

@@ -1,2 +1,2 @@
 window.ARTICLE_CONTENT = window.ARTICLE_CONTENT || {};
-window.ARTICLE_CONTENT=window.ARTICLE_CONTENT||{};Object.assign(window.ARTICLE_CONTENT,{"youzi-龙飞虎-mindmap":"【思维导图文件，请下载查看】"});
+window.ARTICLE_CONTENT["youzi-龙飞虎-mindmap"] = "# 龙飞虎心法\n## 核心哲学\n- 50万到800万的传奇\n## 关键要点\n- 2009年6月50万实盘\n- 2年做到800万\n- 5个月第一次翻倍至200万\n- 10个月第二次翻倍至400万\n- 第三次翻倍至800万\n- 孤独投机生涯的豪情与傲骨\n## 一句话心法\n- 50万到800万的传奇\n";

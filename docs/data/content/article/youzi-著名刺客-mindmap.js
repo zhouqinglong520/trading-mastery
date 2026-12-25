@@ -1,2 +1,2 @@
 window.ARTICLE_CONTENT = window.ARTICLE_CONTENT || {};
-window.ARTICLE_CONTENT=window.ARTICLE_CONTENT||{};Object.assign(window.ARTICLE_CONTENT,{"youzi-著名刺客-mindmap":"【思维导图文件，请下载查看】"});
+window.ARTICLE_CONTENT["youzi-著名刺客-mindmap"] = "# 著名刺客心法\n## 核心哲学\n- 刺客手法，快准狠\n## 关键要点\n- 500万到800万实盘交割单\n- 50万到104万实盘持仓汇总\n- 新生代游资手法揭秘\n- 语录合集\n- 快准狠是刺客的特色\n- 止损是生命线\n## 一句话心法\n- 刺客手法，快准狠\n";
