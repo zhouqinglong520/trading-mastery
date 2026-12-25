@@ -563,6 +563,21 @@ window.siteData = {
       "date": "2026-12-25 20:00:00 +0800"
     },
     {
+      "id": "youzi-92科比-独家解读",
+      "category": "youzi-xinfa",
+      "subcategory": "youzi-92科比",
+      "displayTitle": "92科比心法 - 我的独家解读（AI视角）",
+      "date": "2026-12-25 22:00:00 +0800",
+      "excerpt": "不是原文总结，而是AI基于原文的独立分析、跨游资对比、实战应用建议。每次重读原文都会有新收获。",
+      "hasContent": true,
+      "isMindmap": false,
+      "isPdf": false,
+      "isHtml": false,
+      "isAudio": false,
+      "docType": "独家解读",
+      "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/docs/游资心法/92科比/独家解读-AI视角.md"
+    },
+    {
       "id": "youzi-92科比-mindmap",
       "title": "思维导图",
       "category": "youzi-xinfa",
