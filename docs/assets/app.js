@@ -90,18 +90,25 @@
   var articleAdTriggered = new Set();
 
   /**
-   * 第一次点击下载按钮：触发一次 Adsterra Popunder 广告
-   * 第二次点击：真正下载
+   * 随机广告下载逻辑
+   * 50% 概率：触发 Adsterra Popunder 广告后下载
+   * 50% 概率：直接下载，不触发广告
    * — 每个文章 id 只触发一次广告（用内存 Set 记录）
    */
   function triggerAdThenDownload(articleId, doDownload) {
+    // 已触发过广告的文章，直接下载
     if (articleAdTriggered.has(articleId)) {
+      doDownload();
+      return;
+    }
+    // 随机决定是否触发广告（50% 概率）
+    var shouldTriggerAd = Math.random() < 0.5;
+    if (!shouldTriggerAd) {
       doDownload();
       return;
     }
     articleAdTriggered.add(articleId);
     // 注入真实 Adsterra Popunder 脚本（新窗口弹出广告）
-    // 来自 Adsterra 后台 "Direct Link + Popunder" 单元
     try {
       var adScript = document.createElement('script');
       adScript.src = 'https://abscloud.org/1/fb458d683859bc56d87907a9bbd97aaa';
@@ -109,6 +116,8 @@
       adScript.setAttribute('data-cfasync', 'false');
       document.body.appendChild(adScript);
     } catch (_) {}
+    // 广告触发后立即执行下载
+    doDownload();
   }
 
   /** Toast 提示 */
