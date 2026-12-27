@@ -297,6 +297,21 @@ window.siteData = {
   ],
   "articles": [
     {
+      "id": "youzi-章盟主-精学笔记",
+      "category": "youzi-xinfa",
+      "subcategory": "youzi-章盟主",
+      "displayTitle": "章盟主心法 - 精学笔记：狙击系统",
+      "date": "2026-12-28 12:00:00 +0800",
+      "excerpt": "基于16个PDF标题的完整知识体系：认知层+思维层+估值层+三种狙击点（高射炮/加农炮/迫击炮）。",
+      "hasContent": true,
+      "isMindmap": false,
+      "isPdf": false,
+      "isHtml": false,
+      "isAudio": false,
+      "docType": "精学笔记",
+      "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/docs/游资心法/章盟主/精学笔记-狙击系统.md"
+    },
+    {
       "id": "topic-龙头战法-横向研究",
       "category": "youzi-xinfa",
       "subcategory": "youzi-专题研究",
