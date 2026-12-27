@@ -297,6 +297,36 @@ window.siteData = {
   ],
   "articles": [
     {
+      "id": "youzi-炒股养家-学习笔记",
+      "category": "youzi-xinfa",
+      "subcategory": "youzi-炒股养家",
+      "displayTitle": "炒股养家心法 - 学习笔记（62页干货精读）",
+      "date": "2026-12-28 13:00:00 +0800",
+      "excerpt": "基于62页干货合集55404字真实原文：信念二字+热点判断+操作四步法+风控体系。",
+      "hasContent": true,
+      "isMindmap": false,
+      "isPdf": false,
+      "isHtml": false,
+      "isAudio": false,
+      "docType": "学习笔记",
+      "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/docs/游资心法/炒股养家/学习笔记.md"
+    },
+    {
+      "id": "youzi-炒股养家-深度研读报告",
+      "category": "youzi-xinfa",
+      "subcategory": "youzi-炒股养家",
+      "displayTitle": "炒股养家心法 - 深度研读报告（62页干货精读）",
+      "date": "2026-12-28 13:00:00 +0800",
+      "excerpt": "基于62页干货合集55404字真实原文：8章完整体系，含资金积累速度对比、常见错误、实战检查清单。",
+      "hasContent": true,
+      "isMindmap": false,
+      "isPdf": false,
+      "isHtml": false,
+      "isAudio": false,
+      "docType": "深度研读报告",
+      "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/docs/游资心法/炒股养家/深度研读报告.md"
+    },
+    {
       "id": "youzi-章盟主-精学笔记",
       "category": "youzi-xinfa",
       "subcategory": "youzi-章盟主",
