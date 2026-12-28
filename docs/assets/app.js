@@ -1,4 +1,4 @@
-(function () {
+﻿(function () {
   'use strict';
 
   const DATA = window.siteData;
@@ -307,7 +307,7 @@
   function loadContentCategory(category) {
     if (loadedContentCategories.has(category)) return Promise.resolve();
     if (contentPromises.has(category)) return contentPromises.get(category);
-    const src = 'data/content/' + encodeURIComponent(category) + '.js?v=20261225e';
+    const src = 'data/content/' + encodeURIComponent(category) + '.js?v=20261228f';
     const promise = loadScript(src, new Map()).then(() => {
       if (!window.ARTICLE_CONTENT) throw new Error('正文数据不完整：' + category);
       loadedContentCategories.add(category);
@@ -323,7 +323,7 @@
     }
     const key = 'article:' + a.id;
     if (!contentPromises.has(key)) {
-      const src = 'data/content/article/' + encodeURIComponent(a.id) + '.js?v=20261225e';
+      const src = 'data/content/article/' + encodeURIComponent(a.id) + '.js?v=20261228f';
       const promise = loadScript(src, new Map()).then(() => {
         if (!window.ARTICLE_CONTENT || !Object.prototype.hasOwnProperty.call(window.ARTICLE_CONTENT, a.id)) {
           throw new Error('正文加载失败：' + a.id);
@@ -864,7 +864,7 @@
       if (window.marked && window.marked.parse) {
         window.marked.setOptions({ gfm: true, breaks: false });
       }
-      if (!window.marked) await loadScript('vendor/marked.min.js?v=20261225e', scriptPromises);
+      if (!window.marked) await loadScript('vendor/marked.min.js?v=20261228f', scriptPromises);
       if (token !== state.articleToken) return;
       let html = window.marked.parse(content || '');
       if (a.displayTitle !== a.title) {
@@ -960,35 +960,23 @@
   }
 
   function renderPdf(a) {
-    const pdfUrl = downloadUrl(a);           // 相对路径（给站内 iframe、下载按钮用）
-    const pdfAbsoluteUrl = a.downloadUrl;    // 完整绝对 URL（给 CDN PDF.js viewer 用）
-    const encodedAbsUrl = encodeURIComponent(pdfAbsoluteUrl);
-    // PDF.js viewer — 本地 vendor/pdfjs（GitHub release dist zip v2.16.105，
-    // 因为 npm 包和 jsDelivr CDN 都不含 standalone viewer.html）
-    const pdfjsViewer = 'vendor/pdfjs/viewer.html?file=' + encodedAbsUrl;
+    const pdfUrl = downloadUrl(a);           // 相对路径（备用）
+    const pdfAbsoluteUrl = a.downloadUrl;    // 完整绝对 URL（下载用）
     var dlFn = safeFilename(a.title || a.displayTitle, '.pdf');
+    // 封面截图：优先使用文章配置的 coverImage，否则回退到默认文件图标
+    const coverImg = a.coverImage
+      ? '<div class="pdf-cover-wrap"><img class="pdf-cover" src="' + escapeHtml(a.coverImage) + '" alt="' + escapeHtml(a.displayTitle || a.title || 'PDF封面') + '" loading="lazy"></div>'
+      : '<div class="pdf-icon">📄</div>';
     const body = '<div class="pdf-card">' +
-      '<div class="pdf-icon">📄</div>' +
-      '<div class="pdf-description">原始 PDF / 文档资料，可在线打开或下载到本地。</div>' +
+      coverImg +
+      '<div class="pdf-description">原始 PDF / 文档资料，点击下方按钮下载到本地查看。</div>' +
       adMarkup('pdfTop') +
-      '<div class="pdf-toolbar">' +
-        '<button class="pdf-tab active" data-mode="preview">📖 在线预览</button>' +
-        '<button class="pdf-tab" data-mode="native">🌐 原生查看</button>' +
-      '</div>' +
-      '<div class="pdf-frame-wrap" data-frame="pdfjs">' +
-        '<iframe class="pdf-frame pdfjs-frame" src="' + escapeHtml(pdfjsViewer) + '" title="PDF 在线预览" ' +
-        'loading="lazy" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe>' +
-      '</div>' +
-      '<div class="pdf-frame-wrap" data-frame="native" hidden>' +
-        '<iframe class="pdf-frame native-frame" src="' + escapeHtml(pdfUrl) + '" title="PDF 原生预览" ' +
-        'loading="lazy"></iframe>' +
-      '</div>' +
       '<div class="download-row">' +
         '<button type="button" class="download-btn" data-dl-url="' + escapeHtml(pdfAbsoluteUrl) + '" data-dl-fn="' + escapeHtml(dlFn) + '">📥 下载 PDF' +
         (a.fileSize ? '<span class="pdf-size">(' + escapeHtml(a.fileSize) + ')</span>' : '') + '</button>' +
       '</div>' +
       adMarkup('pdfBottom') +
-      '<p class="pdf-hint">💡 PDF.js 预览使用 Range 分片加载，首次只需下载当前页数据。大文件加载可能需要一点时间。</p>' +
+      '<p class="pdf-hint">💡 上方为文档首页封面截图，仅供预览参考。完整内容请下载 PDF 到本地阅读。</p>' +
       '</div>';
     el.detail.innerHTML = detailShell(a, body, { progress: false });
     // 下载按钮 fetch+blob 绑定（第一次触发广告，第二次才下载）
@@ -997,15 +985,6 @@
         triggerAdThenDownload(a.id, function() {
           downloadFromUrl(btn.dataset.dlUrl, btn.dataset.dlFn || 'file');
         });
-      });
-    });
-    // tab 切换
-    el.detail.querySelectorAll('.pdf-tab').forEach(btn => {
-      btn.addEventListener('click', () => {
-        el.detail.querySelectorAll('.pdf-tab').forEach(b => b.classList.remove('active'));
-        el.detail.querySelectorAll('.pdf-frame-wrap').forEach(w => w.hidden = true);
-        btn.classList.add('active');
-        el.detail.querySelector('.pdf-frame-wrap[data-frame="' + btn.dataset.mode + '"]').hidden = false;
       });
     });
     finishArticleRender(a);
@@ -1303,7 +1282,7 @@
 
   function loadMindmap(trader) {
     if (mindmapPromises.has(trader)) return mindmapPromises.get(trader);
-    const promise = loadScript('mindmaps/data/' + encodeURIComponent(trader) + '.js?v=20261225e', new Map()).then(() => {
+    const promise = loadScript('mindmaps/data/' + encodeURIComponent(trader) + '.js?v=20261228f', new Map()).then(() => {
       if (!window.MINDMAP_DATA || !window.MINDMAP_DATA.name) throw new Error('思维导图数据缺失');
       mindmapDataCache.set(trader, window.MINDMAP_DATA);
     });
@@ -1388,7 +1367,7 @@
     const link = document.createElement('link');
     link.rel = 'prefetch';
     link.as = 'script';
-    link.href = 'data/content/article/' + encodeURIComponent(id) + '.js?v=20261225e';
+    link.href = 'data/content/article/' + encodeURIComponent(id) + '.js?v=20261228f';
     document.head.appendChild(link);
   }
 

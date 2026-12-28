@@ -354,6 +354,7 @@ window.siteData = {
       "isHtml": false,
       "isAudio": false,
       "docType": "PDF",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/docs/原始资料/游资原始心法/章盟主/_covers/00前言_cover-1.jpg",
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/docs/原始资料/游资原始心法/章盟主/00前言：认知市场现状.pdf"
     },
     {
