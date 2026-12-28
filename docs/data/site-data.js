@@ -2114,6 +2114,8 @@ window.siteData = {
       "isMindmap": false,
       "isPdf": true,
       "docType": "原始资料",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-32-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/原始资料/游资原始心法/凡倍无名/10金币【凡倍无名】超短作手凡倍无名-超短百科全书 PDF电子书146页.pdf",
       "fileSize": "14.9MB",
       "displayTitle": "10金币【凡倍无名】超短作手凡倍无名-超短百科全书 PDF电子书146页",
@@ -2543,6 +2545,8 @@ window.siteData = {
       "isMindmap": false,
       "isPdf": true,
       "docType": "原始资料",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-56-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/原始资料/游资原始心法/瑞鹤仙/淘县大师传之--瑞鹤仙干货合集 PDF文章.pdf",
       "fileSize": "8.4MB",
       "displayTitle": "淘县大师传之--瑞鹤仙干货合集 PDF文章",
@@ -2861,6 +2865,8 @@ window.siteData = {
       "isMindmap": false,
       "isPdf": true,
       "docType": "原始资料",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-74-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/原始资料/游资原始心法/退学炒股/退学炒股超短打板的心法与精髓 共171页.pdf",
       "fileSize": "91.2MB",
       "displayTitle": "退学炒股超短打板的心法与精髓 共171页",
