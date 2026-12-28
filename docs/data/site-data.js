@@ -370,6 +370,8 @@ window.siteData = {
       "isHtml": false,
       "isAudio": false,
       "docType": "PDF",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-01-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/docs/原始资料/游资原始心法/章盟主/01、一个高级的认知层次.pdf"
     },
     {
@@ -385,6 +387,8 @@ window.siteData = {
       "isHtml": false,
       "isAudio": false,
       "docType": "PDF",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-02-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/docs/原始资料/游资原始心法/章盟主/02、狙击系统的核心思维.pdf"
     },
     {
@@ -400,6 +404,8 @@ window.siteData = {
       "isHtml": false,
       "isAudio": false,
       "docType": "PDF",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-03-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/docs/原始资料/游资原始心法/章盟主/03、大资金的核心思维.pdf"
     },
     {
@@ -415,6 +421,8 @@ window.siteData = {
       "isHtml": false,
       "isAudio": false,
       "docType": "PDF",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-04-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/docs/原始资料/游资原始心法/章盟主/04、全局思维的研究.pdf"
     },
     {
@@ -430,6 +438,8 @@ window.siteData = {
       "isHtml": false,
       "isAudio": false,
       "docType": "PDF",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-05-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/docs/原始资料/游资原始心法/章盟主/05、解析价值投资一个巨大谎言.pdf"
     },
     {
@@ -445,6 +455,8 @@ window.siteData = {
       "isHtml": false,
       "isAudio": false,
       "docType": "PDF",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-06-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/docs/原始资料/游资原始心法/章盟主/06、狙击价值投资的命门.pdf"
     },
     {
@@ -460,6 +472,8 @@ window.siteData = {
       "isHtml": false,
       "isAudio": false,
       "docType": "PDF",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-07-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/docs/原始资料/游资原始心法/章盟主/07、机构常用的价值估值法.pdf"
     },
     {
@@ -475,6 +489,8 @@ window.siteData = {
       "isHtml": false,
       "isAudio": false,
       "docType": "PDF",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-08-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/docs/原始资料/游资原始心法/章盟主/08、相对估值法.pdf"
     },
     {
@@ -490,6 +506,8 @@ window.siteData = {
       "isHtml": false,
       "isAudio": false,
       "docType": "PDF",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-09-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/docs/原始资料/游资原始心法/章盟主/09、大资金的重兵狙击点.pdf"
     },
     {
@@ -505,6 +523,8 @@ window.siteData = {
       "isHtml": false,
       "isAudio": false,
       "docType": "PDF",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-10-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/docs/原始资料/游资原始心法/章盟主/10、三个关键的狙击点.pdf"
     },
     {
@@ -520,6 +540,8 @@ window.siteData = {
       "isHtml": false,
       "isAudio": false,
       "docType": "PDF",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-11-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/docs/原始资料/游资原始心法/章盟主/11、第一个高射炮狙击点：买入即爆发_03.pdf"
     },
     {
@@ -535,6 +557,8 @@ window.siteData = {
       "isHtml": false,
       "isAudio": false,
       "docType": "PDF",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-12-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/docs/原始资料/游资原始心法/章盟主/12、第二个加农炮狙击点：买入即转势.pdf"
     },
     {
@@ -550,6 +574,8 @@ window.siteData = {
       "isHtml": false,
       "isAudio": false,
       "docType": "PDF",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-13-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/docs/原始资料/游资原始心法/章盟主/13、迫击炮狙击点：买入即轮动.pdf"
     },
     {
@@ -565,6 +591,8 @@ window.siteData = {
       "isHtml": false,
       "isAudio": false,
       "docType": "PDF",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-14-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/docs/原始资料/游资原始心法/章盟主/14、狙击法总结.pdf"
     },
     {
@@ -580,6 +608,8 @@ window.siteData = {
       "isHtml": false,
       "isAudio": false,
       "docType": "PDF",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-15-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/docs/原始资料/游资原始心法/章盟主/15、操盘手趋势入门狙击法（总集版）.pdf"
     },
     {
@@ -1800,6 +1830,8 @@ window.siteData = {
       "isMindmap": false,
       "isPdf": true,
       "docType": "原始资料",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-16-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/原始资料/0818 超短常见问题回答-.pdf",
       "fileSize": "1.2MB",
       "displayTitle": "0818 超短常见问题回答-",
@@ -1816,6 +1848,8 @@ window.siteData = {
       "isMindmap": false,
       "isPdf": true,
       "docType": "原始资料",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-17-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/原始资料/0828 顶级交易者必备的特质-.pdf",
       "fileSize": "0.7MB",
       "displayTitle": "0828 顶级交易者必备的特质-",
@@ -1832,6 +1866,8 @@ window.siteData = {
       "isMindmap": false,
       "isPdf": true,
       "docType": "原始资料",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-18-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/原始资料/0830 写给龙家军的一封信-.pdf",
       "fileSize": "2.3MB",
       "displayTitle": "0830 写给龙家军的一封信-",
@@ -1848,6 +1884,8 @@ window.siteData = {
       "isMindmap": false,
       "isPdf": true,
       "docType": "原始资料",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-19-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/原始资料/0905 群聊语录总结-.pdf",
       "fileSize": "1.6MB",
       "displayTitle": "0905 群聊语录总结-",
@@ -1864,6 +1902,8 @@ window.siteData = {
       "isMindmap": false,
       "isPdf": true,
       "docType": "原始资料",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-20-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/原始资料/1012 怎么在同花顺分时图上显示股票所属概念板块-.pdf",
       "fileSize": "1.9MB",
       "displayTitle": "1012 怎么在同花顺分时图上显示股票所属概念板块-",
@@ -1880,6 +1920,8 @@ window.siteData = {
       "isMindmap": false,
       "isPdf": true,
       "docType": "原始资料",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-21-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/原始资料/1124游资龙虎榜图谱.pdf",
       "fileSize": "0.2MB",
       "displayTitle": "1124游资龙虎榜图谱",
@@ -1896,6 +1938,8 @@ window.siteData = {
       "isMindmap": false,
       "isPdf": true,
       "docType": "原始资料",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-22-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/原始资料/追龙2-.pdf",
       "fileSize": "2.1MB",
       "displayTitle": "追龙2-",
@@ -1912,6 +1956,8 @@ window.siteData = {
       "isMindmap": false,
       "isPdf": true,
       "docType": "原始资料",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-23-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/原始资料/游资原始心法/92科比/92科比_新生代首板高手.pdf",
       "fileSize": "0.3MB",
       "displayTitle": "92科比_新生代首板高手",
@@ -1928,6 +1974,8 @@ window.siteData = {
       "isMindmap": false,
       "isPdf": true,
       "docType": "原始资料",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-24-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/原始资料/游资原始心法/ASKING/1、Asking理念总结 .pdf",
       "fileSize": "0.2MB",
       "displayTitle": "1、Asking理念总结 ",
@@ -1944,6 +1992,8 @@ window.siteData = {
       "isMindmap": false,
       "isPdf": true,
       "docType": "原始资料",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-25-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/原始资料/游资原始心法/ASKING/A神龙飞虎等短线高手感悟.pdf",
       "fileSize": "0.6MB",
       "displayTitle": "A神龙飞虎等短线高手感悟",
@@ -1976,6 +2026,8 @@ window.siteData = {
       "isMindmap": false,
       "isPdf": true,
       "docType": "原始资料",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-27-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/原始资料/游资原始心法/ASKING/民间股神之asking龙头战法.pdf",
       "fileSize": "0.2MB",
       "displayTitle": "民间股神之asking龙头战法",
@@ -1992,6 +2044,8 @@ window.siteData = {
       "isMindmap": false,
       "isPdf": true,
       "docType": "原始资料",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-28-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/原始资料/游资原始心法/丁一熊/丁一熊_长者的智慧.pdf",
       "fileSize": "0.3MB",
       "displayTitle": "丁一熊_长者的智慧",
@@ -2008,6 +2062,8 @@ window.siteData = {
       "isMindmap": false,
       "isPdf": true,
       "docType": "原始资料",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-29-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/原始资料/游资原始心法/万法归宗/万法归宗_市场永远是对的.pdf",
       "fileSize": "0.7MB",
       "displayTitle": "万法归宗_市场永远是对的",
@@ -2024,6 +2080,8 @@ window.siteData = {
       "isMindmap": false,
       "isPdf": true,
       "docType": "原始资料",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-30-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/原始资料/游资原始心法/乔帮主/乔帮主最全精华合集.pdf",
       "fileSize": "2.2MB",
       "displayTitle": "乔帮主最全精华合集",
@@ -2072,6 +2130,8 @@ window.siteData = {
       "isMindmap": false,
       "isPdf": true,
       "docType": "原始资料",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-33-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/原始资料/游资原始心法/孤独牛背/孤独牛背【超短梦想系列之控制回撤篇】.pdf",
       "fileSize": "1.2MB",
       "displayTitle": "孤独牛背【超短梦想系列之控制回撤篇】",
@@ -2088,6 +2148,8 @@ window.siteData = {
       "isMindmap": false,
       "isPdf": true,
       "docType": "原始资料",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-34-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/原始资料/游资原始心法/孤独牛背/孤独牛背雷神婚礼演讲龙头妖股战法.pdf",
       "fileSize": "0.4MB",
       "displayTitle": "孤独牛背雷神婚礼演讲龙头妖股战法",
@@ -2104,6 +2166,8 @@ window.siteData = {
       "isMindmap": false,
       "isPdf": true,
       "docType": "原始资料",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-35-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/原始资料/游资原始心法/小鳄鱼/小鳄鱼_超短线的核心.pdf",
       "fileSize": "0.3MB",
       "displayTitle": "小鳄鱼_超短线的核心",
@@ -2120,6 +2184,8 @@ window.siteData = {
       "isMindmap": false,
       "isPdf": true,
       "docType": "原始资料",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-36-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/原始资料/游资原始心法/徐翔/我在泽熙学到的七堂课_徐翔_投机的心性.pdf",
       "fileSize": "0.4MB",
       "displayTitle": "我在泽熙学到的七堂课_徐翔_投机的心性",
@@ -2136,6 +2202,8 @@ window.siteData = {
       "isMindmap": false,
       "isPdf": true,
       "docType": "原始资料",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-37-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/原始资料/游资原始心法/明王/明王心法_熊市生存之道.pdf",
       "fileSize": "0.5MB",
       "displayTitle": "明王心法_熊市生存之道",
@@ -2152,6 +2220,8 @@ window.siteData = {
       "isMindmap": false,
       "isPdf": true,
       "docType": "原始资料",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-38-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/原始资料/游资原始心法/榜中榜/榜中榜_理解力才是王道.pdf",
       "fileSize": "0.2MB",
       "displayTitle": "榜中榜_理解力才是王道",
@@ -2168,6 +2238,8 @@ window.siteData = {
       "isMindmap": false,
       "isPdf": true,
       "docType": "原始资料",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-39-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/原始资料/游资原始心法/欢乐海岸/怎么系统性复盘.pdf",
       "fileSize": "2.1MB",
       "displayTitle": "怎么系统性复盘",
@@ -2184,6 +2256,8 @@ window.siteData = {
       "isMindmap": false,
       "isPdf": true,
       "docType": "原始资料",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-40-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/原始资料/游资原始心法/欢乐海岸/怎么系统性复盘（完整版）.pdf",
       "fileSize": "3.6MB",
       "displayTitle": "怎么系统性复盘（完整版）",
@@ -2200,6 +2274,8 @@ window.siteData = {
       "isMindmap": false,
       "isPdf": true,
       "docType": "原始资料",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-41-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/原始资料/游资原始心法/欢乐海岸/第01节：什么是妖股？.pdf",
       "fileSize": "4.3MB",
       "displayTitle": "第01节：什么是妖股？",
@@ -2216,6 +2292,8 @@ window.siteData = {
       "isMindmap": false,
       "isPdf": true,
       "docType": "原始资料",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-42-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/原始资料/游资原始心法/欢乐海岸/第02节：妖股产生的时机.pdf",
       "fileSize": "2.7MB",
       "displayTitle": "第02节：妖股产生的时机",
@@ -2232,6 +2310,8 @@ window.siteData = {
       "isMindmap": false,
       "isPdf": true,
       "docType": "原始资料",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-43-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/原始资料/游资原始心法/欢乐海岸/第03节：妖股该怎么参与？.pdf",
       "fileSize": "7.0MB",
       "displayTitle": "第03节：妖股该怎么参与？",
@@ -2248,6 +2328,8 @@ window.siteData = {
       "isMindmap": false,
       "isPdf": true,
       "docType": "原始资料",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-44-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/原始资料/游资原始心法/欢乐海岸/第04节：妖股龙回头（上）.pdf",
       "fileSize": "0.4MB",
       "displayTitle": "第04节：妖股龙回头（上）",
@@ -2264,6 +2346,8 @@ window.siteData = {
       "isMindmap": false,
       "isPdf": true,
       "docType": "原始资料",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-45-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/原始资料/游资原始心法/欢乐海岸/第05节：妖股龙回头（下）.pdf",
       "fileSize": "2.8MB",
       "displayTitle": "第05节：妖股龙回头（下）",
@@ -2280,6 +2364,8 @@ window.siteData = {
       "isMindmap": false,
       "isPdf": true,
       "docType": "原始资料",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-46-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/原始资料/游资原始心法/欢乐海岸/第06节：妖股炒作的心得.pdf",
       "fileSize": "0.4MB",
       "displayTitle": "第06节：妖股炒作的心得",
@@ -2296,6 +2382,8 @@ window.siteData = {
       "isMindmap": false,
       "isPdf": true,
       "docType": "原始资料",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-47-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/原始资料/游资原始心法/欢乐海岸/第08节：如何有效提高炒股水平.pdf",
       "fileSize": "3.2MB",
       "displayTitle": "第08节：如何有效提高炒股水平",
@@ -2312,6 +2400,8 @@ window.siteData = {
       "isMindmap": false,
       "isPdf": true,
       "docType": "原始资料",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-48-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/原始资料/游资原始心法/欢乐海岸/第09节：怎么看龙虎榜（上）.pdf",
       "fileSize": "0.3MB",
       "displayTitle": "第09节：怎么看龙虎榜（上）",
@@ -2328,6 +2418,8 @@ window.siteData = {
       "isMindmap": false,
       "isPdf": true,
       "docType": "原始资料",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-49-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/原始资料/游资原始心法/欢乐海岸/第10节：怎么看龙虎榜（下）.pdf",
       "fileSize": "0.4MB",
       "displayTitle": "第10节：怎么看龙虎榜（下）",
@@ -2344,6 +2436,8 @@ window.siteData = {
       "isMindmap": false,
       "isPdf": true,
       "docType": "原始资料",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-50-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/原始资料/游资原始心法/欢乐海岸/缺口理论.pdf",
       "fileSize": "1.9MB",
       "displayTitle": "缺口理论",
@@ -2360,6 +2454,8 @@ window.siteData = {
       "isMindmap": false,
       "isPdf": true,
       "docType": "原始资料",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-51-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/原始资料/游资原始心法/浓汤野人/浓汤野人_600万到28亿棉花之战.pdf",
       "fileSize": "0.6MB",
       "displayTitle": "浓汤野人_600万到28亿棉花之战",
@@ -2376,6 +2472,8 @@ window.siteData = {
       "isMindmap": false,
       "isPdf": true,
       "docType": "原始资料",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-52-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/原始资料/游资原始心法/涅槃重升/涅盘重升_情绪演变的认知.pdf",
       "fileSize": "0.2MB",
       "displayTitle": "涅盘重升_情绪演变的认知",
@@ -2392,6 +2490,8 @@ window.siteData = {
       "isMindmap": false,
       "isPdf": true,
       "docType": "原始资料",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-53-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/原始资料/游资原始心法/炒股养家/炒股养家干货合集  共62页.pdf",
       "fileSize": "1.3MB",
       "displayTitle": "炒股养家干货合集  共62页",
@@ -2424,6 +2524,8 @@ window.siteData = {
       "isMindmap": false,
       "isPdf": true,
       "docType": "原始资料",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-55-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/原始资料/游资原始心法/独股一箭/独谷一箭_赚钱效应的精髓.pdf",
       "fileSize": "0.3MB",
       "displayTitle": "独谷一箭_赚钱效应的精髓",
@@ -2456,6 +2558,8 @@ window.siteData = {
       "isMindmap": false,
       "isPdf": true,
       "docType": "原始资料",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-57-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/原始资料/游资原始心法/职业炒手/民间股神之“职业炒手”王元杰的弱市操作及超短感悟 .pdf",
       "fileSize": "0.3MB",
       "displayTitle": "民间股神之“职业炒手”王元杰的弱市操作及超短感悟 ",
@@ -2472,6 +2576,8 @@ window.siteData = {
       "isMindmap": false,
       "isPdf": true,
       "docType": "原始资料",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-58-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/原始资料/游资原始心法/职业炒手/职业炒手与Asking心得.pdf",
       "fileSize": "0.3MB",
       "displayTitle": "职业炒手与Asking心得",
@@ -2488,6 +2594,8 @@ window.siteData = {
       "isMindmap": false,
       "isPdf": true,
       "docType": "原始资料",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-59-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/原始资料/游资原始心法/艾琳/艾琳心法_抓住大波段的奥秘.pdf",
       "fileSize": "0.4MB",
       "displayTitle": "艾琳心法_抓住大波段的奥秘",
@@ -2520,6 +2628,8 @@ window.siteData = {
       "isMindmap": false,
       "isPdf": true,
       "docType": "原始资料",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-61-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/原始资料/游资原始心法/落升/民间股神之落升的熊市盈利技巧.pdf",
       "fileSize": "0.2MB",
       "displayTitle": "民间股神之落升的熊市盈利技巧",
@@ -2536,6 +2646,8 @@ window.siteData = {
       "isMindmap": false,
       "isPdf": true,
       "docType": "原始资料",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-62-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/原始资料/游资原始心法/著名刺客/著名刺客500万到800万实盘交割单.pdf",
       "fileSize": "3.1MB",
       "displayTitle": "著名刺客500万到800万实盘交割单",
@@ -2552,6 +2664,8 @@ window.siteData = {
       "isMindmap": false,
       "isPdf": true,
       "docType": "原始资料",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-63-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/原始资料/游资原始心法/著名刺客/著名刺客50万到104万实盘持仓汇总.pdf",
       "fileSize": "4.3MB",
       "displayTitle": "著名刺客50万到104万实盘持仓汇总",
@@ -2568,6 +2682,8 @@ window.siteData = {
       "isMindmap": false,
       "isPdf": true,
       "docType": "原始资料",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-64-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/原始资料/游资原始心法/著名刺客/著名刺客新生代游资著名刺客手法揭秘 PDF文章.pdf",
       "fileSize": "0.6MB",
       "displayTitle": "著名刺客新生代游资著名刺客手法揭秘 PDF文章",
@@ -2584,6 +2700,8 @@ window.siteData = {
       "isMindmap": false,
       "isPdf": true,
       "docType": "原始资料",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-65-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/原始资料/游资原始心法/著名刺客/著名刺客语录.pdf",
       "fileSize": "0.2MB",
       "displayTitle": "著名刺客语录",
@@ -2600,6 +2718,8 @@ window.siteData = {
       "isMindmap": false,
       "isPdf": true,
       "docType": "原始资料",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-66-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/原始资料/游资原始心法/赵老哥/A股题材炒作的本质（赵老哥著）.pdf",
       "fileSize": "4.1MB",
       "displayTitle": "A股题材炒作的本质（赵老哥著）",
@@ -2616,6 +2736,8 @@ window.siteData = {
       "isMindmap": false,
       "isPdf": true,
       "docType": "原始资料",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-67-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/原始资料/游资原始心法/赵老哥/【赵老哥】悟道心法.pdf",
       "fileSize": "0.1MB",
       "displayTitle": "【赵老哥】悟道心法",
@@ -2632,6 +2754,8 @@ window.siteData = {
       "isMindmap": false,
       "isPdf": true,
       "docType": "原始资料",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-68-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/原始资料/游资原始心法/赵老哥/【赵老哥】赵老哥交割单全集.pdf",
       "fileSize": "21.9MB",
       "displayTitle": "【赵老哥】赵老哥交割单全集",
@@ -2648,6 +2772,8 @@ window.siteData = {
       "isMindmap": false,
       "isPdf": true,
       "docType": "原始资料",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-69-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/原始资料/游资原始心法/赵老哥/赵老哥-顶级游资风云录-游资敢死队操盘手法.pdf",
       "fileSize": "7.3MB",
       "displayTitle": "赵老哥-顶级游资风云录-游资敢死队操盘手法",
@@ -2680,6 +2806,8 @@ window.siteData = {
       "isMindmap": false,
       "isPdf": true,
       "docType": "原始资料",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-71-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/原始资料/游资原始心法/赵老哥/赵老哥股林绝技之连板战法1.pdf",
       "fileSize": "24.7MB",
       "displayTitle": "赵老哥股林绝技之连板战法1",
@@ -2696,6 +2824,8 @@ window.siteData = {
       "isMindmap": false,
       "isPdf": true,
       "docType": "原始资料",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-72-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/原始资料/游资原始心法/赵老哥/赵老哥股林绝技之连板战法2.pdf",
       "fileSize": "3.9MB",
       "displayTitle": "赵老哥股林绝技之连板战法2",
@@ -2712,6 +2842,8 @@ window.siteData = {
       "isMindmap": false,
       "isPdf": true,
       "docType": "原始资料",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-73-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/原始资料/游资原始心法/退学炒股/退学炒股_一万到千万的蜕变.pdf",
       "fileSize": "0.5MB",
       "displayTitle": "退学炒股_一万到千万的蜕变",
@@ -2744,6 +2876,8 @@ window.siteData = {
       "isMindmap": false,
       "isPdf": true,
       "docType": "原始资料",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-75-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/原始资料/游资原始心法/退学炒股/退学语录_我和小明.pdf",
       "fileSize": "0.3MB",
       "displayTitle": "退学语录_我和小明",
@@ -2760,6 +2894,8 @@ window.siteData = {
       "isMindmap": false,
       "isPdf": true,
       "docType": "原始资料",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-76-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/原始资料/游资原始心法/龙飞虎/龙飞虎_动态仓位管理.pdf",
       "fileSize": "0.4MB",
       "displayTitle": "龙飞虎_动态仓位管理",
@@ -2776,6 +2912,8 @@ window.siteData = {
       "isMindmap": false,
       "isPdf": true,
       "docType": "原始资料",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-77-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/原始资料/追龙系列/超短入门：怎样正确的学习超短-.pdf",
       "fileSize": "2.9MB",
       "displayTitle": "超短入门：怎样正确的学习超短-",
@@ -2792,6 +2930,8 @@ window.siteData = {
       "isMindmap": false,
       "isPdf": true,
       "docType": "原始资料",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-78-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/原始资料/追龙系列/超短手法：打板、低吸、半路之间的区别-.pdf",
       "fileSize": "2.1MB",
       "displayTitle": "超短手法：打板、低吸、半路之间的区别-",
@@ -2808,6 +2948,8 @@ window.siteData = {
       "isMindmap": false,
       "isPdf": true,
       "docType": "原始资料",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-79-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/原始资料/追龙系列/超短竞价：观察情绪-.pdf",
       "fileSize": "0.7MB",
       "displayTitle": "超短竞价：观察情绪-",
@@ -2824,6 +2966,8 @@ window.siteData = {
       "isMindmap": false,
       "isPdf": true,
       "docType": "原始资料",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-80-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/原始资料/追龙系列/超短进阶：如何克服心魔-.pdf",
       "fileSize": "1.0MB",
       "displayTitle": "超短进阶：如何克服心魔-",
@@ -2840,6 +2984,8 @@ window.siteData = {
       "isMindmap": false,
       "isPdf": true,
       "docType": "原始资料",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-81-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/原始资料/追龙系列/超短选时：情绪周期-.pdf",
       "fileSize": "2.7MB",
       "displayTitle": "超短选时：情绪周期-",
@@ -2856,6 +3002,8 @@ window.siteData = {
       "isMindmap": false,
       "isPdf": true,
       "docType": "原始资料",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-82-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/原始资料/追龙系列/超短选股：如何判断个股的地位-.pdf",
       "fileSize": "0.8MB",
       "displayTitle": "超短选股：如何判断个股的地位-",
@@ -2872,6 +3020,8 @@ window.siteData = {
       "isMindmap": false,
       "isPdf": true,
       "docType": "原始资料",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-83-1.jpg",
+
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/原始资料/追龙系列/超短预期：如何判断个股的预期差-.pdf",
       "fileSize": "0.6MB",
       "displayTitle": "超短预期：如何判断个股的预期差-",
