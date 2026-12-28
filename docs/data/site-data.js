@@ -2508,6 +2508,7 @@ window.siteData = {
       "isMindmap": false,
       "isPdf": true,
       "docType": "原始资料",
+      "coverImage": "https://zhouqinglong520.github.io/trading-mastery/assets/covers/pdf-54-1.jpg",
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/原始资料/游资原始心法/炒股养家/炒股养家心法（高清彩色） - 副本2.pdf",
       "fileSize": "41.7MB",
       "displayTitle": "炒股养家心法（高清彩色） - 副本2",
