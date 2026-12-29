@@ -1006,15 +1006,39 @@
   }
 
   async function renderMindmap(a, token) {
-    const trader = subcategoryName(a);
-    // 方案A：iframe 嵌入 markmap 交互式思维导图
-    const mmUrl = 'mindmaps/mindmap-' + encodeURIComponent(trader) + '-markmap.html?v=' + Date.now();
-    const body = '<div class="mindmap-iframe-shell" style="width:100%;height:75vh;min-height:550px;border:none;border-radius:8px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,0.1);">' +
-      '<iframe src="' + escapeHtml(mmUrl) + '" style="width:100%;height:100%;border:none;" allowfullscreen></iframe>' +
+    // 先加载文章 content（markdown 源）
+    let content = '';
+    try {
+      content = await getContent(a);
+      if (token !== state.articleToken) return;
+    } catch (e) {
+      content = '（内容加载失败）';
+    }
+    // 直接从文章 content（markdown）渲染 markmap，不再用 iframe 指向通用文件
+    const mmId = 'mindmap-canvas-' + Date.now();
+    const body = '<div style="width:100%;height:75vh;min-height:550px;border-radius:8px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,0.1);background:#fff;">' +
+      '<svg id="' + mmId + '" style="width:100%;height:100%;"></svg>' +
       '</div>' +
       '<p class="pdf-hint" style="padding:8px 16px;text-align:center;color:#888;font-size:13px;">💡 交互式思维导图：点击节点可折叠/展开，支持缩放拖动。此图由 markmap 引擎渲染。</p>';
     el.detail.innerHTML = detailShell(a, body);
     updateFontLabel();
+    // 异步渲染 markmap
+    setTimeout(function() {
+      try {
+        if (window.markmap && window.markmap.Transformer && window.markmap.Markmap) {
+          const transformer = new window.markmap.Transformer();
+          const result = transformer.transform(content);
+          const svg = document.getElementById(mmId);
+          if (svg) window.markmap.Markmap.create(svg, { colorFreezeLevel: 2, initialExpandLevel: 3 }, result.root);
+        } else {
+          // markmap 库未加载时，回退为 markdown 列表显示
+          const svg = document.getElementById(mmId);
+          if (svg) svg.innerHTML = '<foreignObject width="100%" height="100%"><div style="padding:20px;font-family:monospace;white-space:pre-wrap;">' + escapeHtml(content) + '</div></foreignObject>';
+        }
+      } catch (e) {
+        console.error('markmap render error', e);
+      }
+    }, 50);
     finishArticleRender(a);
   }
 
