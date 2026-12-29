@@ -3213,6 +3213,45 @@ window.siteData = {
       "date": "2026-12-12 16:28:15 +0800"
     },
     {
+      "id": "youzi-章盟主-学习笔记-01认知层次",
+      "title": "学习笔记",
+      "category": "youzi-xinfa",
+      "subcategory": "youzi-章盟主",
+      "content": "",
+      "isMindmap": false,
+      "docType": "学习笔记",
+      "displayTitle": "章盟主01 一个高级的认知层次 - 学习笔记",
+      "excerpt": "# 章盟主01 一个高级的认知层次 > 原文来源：章盟主操盘手趋势入门狙击法系列 第01篇 核心命题：你的喜好，就是你的陷阱。章盟主用一个粉丝的提问引出整个交易体系的根基——只要你一天在市场中生存，就必须接受市场的变化。",
+      "hasContent": true,
+      "date": "2026-12-29 10:00:00 +0800"
+    },
+    {
+      "id": "youzi-章盟主-思维导图-01认知层次",
+      "title": "思维导图",
+      "category": "youzi-xinfa",
+      "subcategory": "youzi-章盟主",
+      "content": "",
+      "isMindmap": true,
+      "docType": "思维导图",
+      "displayTitle": "章盟主01 一个高级的认知层次 · 思维导图",
+      "excerpt": "【思维导图文件，请下载查看】",
+      "hasContent": true,
+      "date": "2026-12-29 10:00:00 +0800"
+    },
+    {
+      "id": "youzi-章盟主-深度研读报告-01认知层次",
+      "title": "深度研读报告",
+      "category": "youzi-xinfa",
+      "subcategory": "youzi-章盟主",
+      "content": "",
+      "isMindmap": false,
+      "docType": "深度研读报告",
+      "displayTitle": "章盟主01 一个高级的认知层次 - 深度研读报告",
+      "excerpt": "# 章盟主01 一个高级的认知层次（深度研读报告） 逐层拆解喜好的两面性、认知鸿沟、时代风口论、市场两极分化格局。对比炒股养家、赵老哥、退学炒股的认知观，AI独家解读L3→L4的跃迁障碍。",
+      "hasContent": true,
+      "date": "2026-12-29 10:00:00 +0800"
+    },
+    {
       "id": "youzi-榜中榜-学习笔记",
       "title": "学习笔记",
       "category": "youzi-xinfa",
