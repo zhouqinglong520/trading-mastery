@@ -3252,6 +3252,45 @@ window.siteData = {
       "date": "2026-12-29 10:00:00 +0800"
     },
     {
+      "id": "youzi-章盟主-学习笔记-02狙击系统核心思维",
+      "title": "学习笔记",
+      "category": "youzi-xinfa",
+      "subcategory": "youzi-章盟主",
+      "content": "",
+      "isMindmap": false,
+      "docType": "学习笔记",
+      "displayTitle": "章盟主02 狙击系统的核心思维 - 学习笔记",
+      "excerpt": "# 章盟主02 狙击系统的核心思维 核心命题：理论终究只是一种猜想，无法通过猜想赚钱，只能通过实践赚钱。只关注市场三大标的：周期龙头、补涨股、反包妖股。化繁为简，只关注最凶猛、最暴力、超越盘面、容错率最高的地方。",
+      "hasContent": true,
+      "date": "2026-12-29 11:00:00 +0800"
+    },
+    {
+      "id": "youzi-章盟主-思维导图-02狙击系统核心思维",
+      "title": "思维导图",
+      "category": "youzi-xinfa",
+      "subcategory": "youzi-章盟主",
+      "content": "",
+      "isMindmap": true,
+      "docType": "思维导图",
+      "displayTitle": "章盟主02 狙击系统的核心思维 · 思维导图",
+      "excerpt": "【思维导图文件，请下载查看】",
+      "hasContent": true,
+      "date": "2026-12-29 11:00:00 +0800"
+    },
+    {
+      "id": "youzi-章盟主-深度研读报告-02狙击系统核心思维",
+      "title": "深度研读报告",
+      "category": "youzi-xinfa",
+      "subcategory": "youzi-章盟主",
+      "content": "",
+      "isMindmap": false,
+      "docType": "深度研读报告",
+      "displayTitle": "章盟主02 狙击系统的核心思维 - 深度研读报告",
+      "excerpt": "# 章盟主02 狙击系统的核心思维（深度研读报告） 实证主义交易观、三大标的情绪维度、四把选股尺子（凶猛/暴力/超越/容错）、完备系统适应不同市场、一年只抓3-5个转折点。对比炒股养家/赵老哥/退学炒股方法论。",
+      "hasContent": true,
+      "date": "2026-12-29 11:00:00 +0800"
+    },
+    {
       "id": "youzi-榜中榜-学习笔记",
       "title": "学习笔记",
       "category": "youzi-xinfa",
