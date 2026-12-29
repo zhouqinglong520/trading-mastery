@@ -748,6 +748,21 @@ window.siteData = {
       "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/docs/游资心法/_专题研究/情绪周期-横向研究报告.md"
     },
     {
+      "id": "topic-个人交易系统构建-横向研究",
+      "category": "youzi-xinfa",
+      "subcategory": "youzi-专题研究",
+      "displayTitle": "个人交易系统构建 - 28位游资经验整合",
+      "date": "2026-12-29 12:00:00 +0800",
+      "excerpt": "把28位游资经验整合为可执行的个人交易系统：认知层（分类市场）+选股层（龙头/补涨/反包）+买点层（一年抓3-5个关键点）+卖点层（止损-5%）+仓位层（动态调整）+心态层（执行计划）。",
+      "hasContent": true,
+      "isMindmap": false,
+      "isPdf": false,
+      "isHtml": false,
+      "isAudio": false,
+      "docType": "专题研究",
+      "downloadUrl": "https://zhouqinglong520.github.io/trading-mastery/docs/游资心法/_专题研究/个人交易系统构建-横向研究报告.md"
+    },
+    {
       "id": "fupan-复盘流程",
       "title": "复盘流程",
       "category": "geral-fupan",
