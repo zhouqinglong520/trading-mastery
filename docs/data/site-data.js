@@ -3306,6 +3306,45 @@ window.siteData = {
       "date": "2026-12-29 11:00:00 +0800"
     },
     {
+      "id": "youzi-章盟主-学习笔记-03大资金思维",
+      "title": "学习笔记",
+      "category": "youzi-xinfa",
+      "subcategory": "youzi-章盟主",
+      "content": "",
+      "isMindmap": false,
+      "docType": "学习笔记",
+      "displayTitle": "章盟主03 大资金的核心思维 - 学习笔记",
+      "excerpt": "# 章盟主03 大资金的核心思维 市场有两种主流风格：短线资金周期炒作 + 机构价投玩法。机构是纸老虎，可以用简单办法狙击。单线思维是亏损根因，要像大资金一样思考，像小资金一样行动。",
+      "hasContent": true,
+      "date": "2026-12-30 10:00:00 +0800"
+    },
+    {
+      "id": "youzi-章盟主-思维导图-03大资金思维",
+      "title": "思维导图",
+      "category": "youzi-xinfa",
+      "subcategory": "youzi-章盟主",
+      "content": "",
+      "isMindmap": true,
+      "docType": "思维导图",
+      "displayTitle": "章盟主03 大资金的核心思维 · 思维导图",
+      "excerpt": "【思维导图文件，请下载查看】",
+      "hasContent": true,
+      "date": "2026-12-30 10:00:00 +0800"
+    },
+    {
+      "id": "youzi-章盟主-深度研读报告-03大资金思维",
+      "title": "深度研读报告",
+      "category": "youzi-xinfa",
+      "subcategory": "youzi-章盟主",
+      "content": "",
+      "isMindmap": false,
+      "docType": "深度研读报告",
+      "displayTitle": "章盟主03 大资金的核心思维 - 深度研读报告",
+      "excerpt": "# 章盟主03 大资金的核心思维（深度研读报告） 市场格局新变化（创业板20cm吸引短线资金，主板10%机构主导趋势）、两种主流风格对比、单线思维错误、狙击机构三步骤、双线思维必要性。",
+      "hasContent": true,
+      "date": "2026-12-30 10:00:00 +0800"
+    },
+    {
       "id": "youzi-榜中榜-学习笔记",
       "title": "学习笔记",
       "category": "youzi-xinfa",
