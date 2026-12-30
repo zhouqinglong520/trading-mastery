@@ -3423,6 +3423,45 @@ window.siteData = {
       "date": "2026-12-31 10:00:00 +0800"
     },
     {
+      "id": "youzi-章盟主-学习笔记-06狙击价投命门",
+      "title": "学习笔记",
+      "category": "youzi-xinfa",
+      "subcategory": "youzi-章盟主",
+      "content": "",
+      "isMindmap": false,
+      "docType": "学习笔记",
+      "displayTitle": "章盟主06 狙击价值投资的命门 - 学习笔记",
+      "excerpt": "# 章盟主06 狙击价值投资的命门 价值投资只是认知游戏。揣着明白装糊涂——资金认可价投，我们就陪玩，但不要深陷。A股三阶段：庄家→短线→价值投机。跟随资金主流。估值是命门。",
+      "hasContent": true,
+      "date": "2026-12-31 11:00:00 +0800"
+    },
+    {
+      "id": "youzi-章盟主-思维导图-06狙击价投命门",
+      "title": "思维导图",
+      "category": "youzi-xinfa",
+      "subcategory": "youzi-章盟主",
+      "content": "",
+      "isMindmap": true,
+      "docType": "思维导图",
+      "displayTitle": "章盟主06 狙击价值投资的命门 · 思维导图",
+      "excerpt": "【思维导图文件，请下载查看】",
+      "hasContent": true,
+      "date": "2026-12-31 11:00:00 +0800"
+    },
+    {
+      "id": "youzi-章盟主-深度研读报告-06狙击价投命门",
+      "title": "深度研读报告",
+      "category": "youzi-xinfa",
+      "subcategory": "youzi-章盟主",
+      "content": "",
+      "isMindmap": false,
+      "docType": "深度研读报告",
+      "displayTitle": "章盟主06 狙击价值投资的命门 - 深度研读报告",
+      "excerpt": "# 章盟主06 狙击价值投资的命门（深度研读报告） 揣着明白装糊涂的实战智慧、A股三阶段（德隆系→宁波敢死队→价值投机）、跟随资金主流、估值是价投命门、从批判到实战的跃迁。",
+      "hasContent": true,
+      "date": "2026-12-31 11:00:00 +0800"
+    },
+    {
       "id": "youzi-榜中榜-学习笔记",
       "title": "学习笔记",
       "category": "youzi-xinfa",
