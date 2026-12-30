@@ -3345,6 +3345,45 @@ window.siteData = {
       "date": "2026-12-30 10:00:00 +0800"
     },
     {
+      "id": "youzi-章盟主-学习笔记-04全局思维",
+      "title": "学习笔记",
+      "category": "youzi-xinfa",
+      "subcategory": "youzi-章盟主",
+      "content": "",
+      "isMindmap": false,
+      "docType": "学习笔记",
+      "displayTitle": "章盟主04 全局思维的研究 - 学习笔记",
+      "excerpt": "# 章盟主04 全局思维的研究 核心命题：全局思维是对市场正确的研究角度，单线思维是错误的。短线周期是研究方法不是理论。中国股市是政府主导有一定限制的，不能用一般金融规律套。",
+      "hasContent": true,
+      "date": "2026-12-30 11:00:00 +0800"
+    },
+    {
+      "id": "youzi-章盟主-思维导图-04全局思维",
+      "title": "思维导图",
+      "category": "youzi-xinfa",
+      "subcategory": "youzi-章盟主",
+      "content": "",
+      "isMindmap": true,
+      "docType": "思维导图",
+      "displayTitle": "章盟主04 全局思维的研究 · 思维导图",
+      "excerpt": "【思维导图文件，请下载查看】",
+      "hasContent": true,
+      "date": "2026-12-30 11:00:00 +0800"
+    },
+    {
+      "id": "youzi-章盟主-深度研读报告-04全局思维",
+      "title": "深度研读报告",
+      "category": "youzi-xinfa",
+      "subcategory": "youzi-章盟主",
+      "content": "",
+      "isMindmap": false,
+      "docType": "深度研读报告",
+      "displayTitle": "章盟主04 全局思维的研究 - 深度研读报告",
+      "excerpt": "# 章盟主04 全局思维的研究（深度研读报告） 研究方法vs理论、欢迎挑战的态度、单线思维错误（用金融分析套股市）、全局思维三维度（情形/性质/关联）、中国股市特殊性。",
+      "hasContent": true,
+      "date": "2026-12-30 11:00:00 +0800"
+    },
+    {
       "id": "youzi-榜中榜-学习笔记",
       "title": "学习笔记",
       "category": "youzi-xinfa",
