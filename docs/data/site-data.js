@@ -3384,6 +3384,45 @@ window.siteData = {
       "date": "2026-12-30 11:00:00 +0800"
     },
     {
+      "id": "youzi-章盟主-学习笔记-05价值投资谎言",
+      "title": "学习笔记",
+      "category": "youzi-xinfa",
+      "subcategory": "youzi-章盟主",
+      "content": "",
+      "isMindmap": false,
+      "docType": "学习笔记",
+      "displayTitle": "章盟主05 解析价值投资一个巨大谎言 - 学习笔记",
+      "excerpt": "# 章盟主05 解析价值投资一个巨大谎言 价值投资不是普世真理，是美股特定历史阶段的产物。它诞生时美股是投机市场没有政府管制。信徒当信仰就是搞错适用场景。",
+      "hasContent": true,
+      "date": "2026-12-31 10:00:00 +0800"
+    },
+    {
+      "id": "youzi-章盟主-思维导图-05价值投资谎言",
+      "title": "思维导图",
+      "category": "youzi-xinfa",
+      "subcategory": "youzi-章盟主",
+      "content": "",
+      "isMindmap": true,
+      "docType": "思维导图",
+      "displayTitle": "章盟主05 解析价值投资一个巨大谎言 · 思维导图",
+      "excerpt": "【思维导图文件，请下载查看】",
+      "hasContent": true,
+      "date": "2026-12-31 10:00:00 +0800"
+    },
+    {
+      "id": "youzi-章盟主-深度研读报告-05价值投资谎言",
+      "title": "深度研读报告",
+      "category": "youzi-xinfa",
+      "subcategory": "youzi-章盟主",
+      "content": "",
+      "isMindmap": false,
+      "docType": "深度研读报告",
+      "displayTitle": "章盟主05 解析价值投资一个巨大谎言 - 深度研读报告",
+      "excerpt": "# 章盟主05 解析价值投资一个巨大谎言（深度研读报告） 美股4个发展阶段（梧桐树协议→电报→1886前债券市场→铁路股泡沫）、当时市场是纯粹投机市场、价值投资诞生的真相、为什么在中国水土不服。",
+      "hasContent": true,
+      "date": "2026-12-31 10:00:00 +0800"
+    },
+    {
       "id": "youzi-榜中榜-学习笔记",
       "title": "学习笔记",
       "category": "youzi-xinfa",
