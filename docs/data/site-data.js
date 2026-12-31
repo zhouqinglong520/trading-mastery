@@ -3540,6 +3540,45 @@ window.siteData = {
       "date": "2027-01-01 11:00:00 +0800"
     },
     {
+      "id": "youzi-章盟主-学习笔记-09重兵狙击点",
+      "title": "学习笔记",
+      "category": "youzi-xinfa",
+      "subcategory": "youzi-章盟主",
+      "content": "",
+      "isMindmap": false,
+      "docType": "学习笔记",
+      "displayTitle": "章盟主09 大资金的重兵狙击点 - 学习笔记",
+      "excerpt": "# 章盟主09 大资金的重兵狙击点 估值法只是战略的一部分，更重要的是战术——选择爆发和启动时机，掌握市场轮动节奏。大游资有排兵布阵：主攻/侧翼/预备队。",
+      "hasContent": true,
+      "date": "2027-01-01 12:00:00 +0800"
+    },
+    {
+      "id": "youzi-章盟主-思维导图-09重兵狙击点",
+      "title": "思维导图",
+      "category": "youzi-xinfa",
+      "subcategory": "youzi-章盟主",
+      "content": "",
+      "isMindmap": true,
+      "docType": "思维导图",
+      "displayTitle": "章盟主09 大资金的重兵狙击点 · 思维导图",
+      "excerpt": "【思维导图文件，请下载查看】",
+      "hasContent": true,
+      "date": "2027-01-01 12:00:00 +0800"
+    },
+    {
+      "id": "youzi-章盟主-深度研读报告-09重兵狙击点",
+      "title": "深度研读报告",
+      "category": "youzi-xinfa",
+      "subcategory": "youzi-章盟主",
+      "content": "",
+      "isMindmap": false,
+      "docType": "深度研读报告",
+      "displayTitle": "章盟主09 大资金的重兵狙击点 - 深度研读报告",
+      "excerpt": "# 章盟主09 大资金的重兵狙击点（深度研读报告） 战略vs战术（买什么vs什么时候买）、行军打仗比喻、大游资排兵布阵（主攻龙头/侧翼补涨/预备反包）、通过实践赚钱。",
+      "hasContent": true,
+      "date": "2027-01-01 12:00:00 +0800"
+    },
+    {
       "id": "youzi-榜中榜-学习笔记",
       "title": "学习笔记",
       "category": "youzi-xinfa",
