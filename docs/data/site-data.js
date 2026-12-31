@@ -3579,6 +3579,45 @@ window.siteData = {
       "date": "2027-01-01 12:00:00 +0800"
     },
     {
+      "id": "youzi-章盟主-学习笔记-10三个狙击点",
+      "title": "学习笔记",
+      "category": "youzi-xinfa",
+      "subcategory": "youzi-章盟主",
+      "content": "",
+      "isMindmap": false,
+      "docType": "学习笔记",
+      "displayTitle": "章盟主10 三个关键的狙击点 - 学习笔记",
+      "excerpt": "# 章盟主10 三个关键的狙击点 不要每天看盘，只关注关键点。关键点=改变趋势性质的点。三个阶段：上涨/震荡/下跌。三个狙击点：震荡→上升（重仓）、下跌→震荡（轻仓）、上升→下跌（减仓）。",
+      "hasContent": true,
+      "date": "2027-01-01 13:00:00 +0800"
+    },
+    {
+      "id": "youzi-章盟主-思维导图-10三个狙击点",
+      "title": "思维导图",
+      "category": "youzi-xinfa",
+      "subcategory": "youzi-章盟主",
+      "content": "",
+      "isMindmap": true,
+      "docType": "思维导图",
+      "displayTitle": "章盟主10 三个关键的狙击点 · 思维导图",
+      "excerpt": "【思维导图文件，请下载查看】",
+      "hasContent": true,
+      "date": "2027-01-01 13:00:00 +0800"
+    },
+    {
+      "id": "youzi-章盟主-深度研读报告-10三个狙击点",
+      "title": "深度研读报告",
+      "category": "youzi-xinfa",
+      "subcategory": "youzi-章盟主",
+      "content": "",
+      "isMindmap": false,
+      "docType": "深度研读报告",
+      "displayTitle": "章盟主10 三个关键的狙击点 - 深度研读报告",
+      "excerpt": "# 章盟主10 三个关键的狙击点（深度研读报告） 狙击手思维（平时潜伏，关键出手）、关键点=改变趋势性质的点、三个阶段（上涨/震荡/下跌）、三个狙击点的仓位策略。",
+      "hasContent": true,
+      "date": "2027-01-01 13:00:00 +0800"
+    },
+    {
       "id": "youzi-榜中榜-学习笔记",
       "title": "学习笔记",
       "category": "youzi-xinfa",
