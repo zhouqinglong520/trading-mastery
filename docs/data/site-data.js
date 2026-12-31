@@ -3618,6 +3618,45 @@ window.siteData = {
       "date": "2027-01-01 13:00:00 +0800"
     },
     {
+      "id": "youzi-章盟主-学习笔记-11高射炮狙击点",
+      "title": "学习笔记",
+      "category": "youzi-xinfa",
+      "subcategory": "youzi-章盟主",
+      "content": "",
+      "isMindmap": false,
+      "docType": "学习笔记",
+      "displayTitle": "章盟主11 第一个高射炮狙击点：买入即爆发 - 学习笔记",
+      "excerpt": "# 章盟主11 高射炮狙击点 从震荡进入上升的大阳线，是所有狙击点中最重要的。用高射炮式兵力重仓出击。涨停板是趋势最极致的表现。",
+      "hasContent": true,
+      "date": "2027-01-01 14:00:00 +0800"
+    },
+    {
+      "id": "youzi-章盟主-思维导图-11高射炮狙击点",
+      "title": "思维导图",
+      "category": "youzi-xinfa",
+      "subcategory": "youzi-章盟主",
+      "content": "",
+      "isMindmap": true,
+      "docType": "思维导图",
+      "displayTitle": "章盟主11 高射炮狙击点 · 思维导图",
+      "excerpt": "【思维导图文件，请下载查看】",
+      "hasContent": true,
+      "date": "2027-01-01 14:00:00 +0800"
+    },
+    {
+      "id": "youzi-章盟主-深度研读报告-11高射炮狙击点",
+      "title": "深度研读报告",
+      "category": "youzi-xinfa",
+      "subcategory": "youzi-章盟主",
+      "content": "",
+      "isMindmap": false,
+      "docType": "深度研读报告",
+      "displayTitle": "章盟主11 高射炮狙击点：买入即爆发 - 深度研读报告",
+      "excerpt": "# 章盟主11 高射炮狙击点（深度研读报告） 将军思维、高射炮式兵力（重仓出击）、最核心狙击点（震荡→上升的大阳线）、大阳线突破前期新高是质变确认信号。",
+      "hasContent": true,
+      "date": "2027-01-01 14:00:00 +0800"
+    },
+    {
       "id": "youzi-榜中榜-学习笔记",
       "title": "学习笔记",
       "category": "youzi-xinfa",
