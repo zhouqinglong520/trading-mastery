@@ -3462,6 +3462,45 @@ window.siteData = {
       "date": "2026-12-31 11:00:00 +0800"
     },
     {
+      "id": "youzi-章盟主-学习笔记-07机构估值法",
+      "title": "学习笔记",
+      "category": "youzi-xinfa",
+      "subcategory": "youzi-章盟主",
+      "content": "",
+      "isMindmap": false,
+      "docType": "学习笔记",
+      "displayTitle": "章盟主07 机构常用的价值估值法 - 学习笔记",
+      "excerpt": "# 章盟主07 机构常用的价值估值法 要狙击机构先懂估值。所有估值法本质就两种：绝对估值（贴现法）+相对估值（比较法）。复杂模型都是叠加演变。巴菲特用自由现金流，散户应该用股利贴现。",
+      "hasContent": true,
+      "date": "2027-01-01 10:00:00 +0800"
+    },
+    {
+      "id": "youzi-章盟主-思维导图-07机构估值法",
+      "title": "思维导图",
+      "category": "youzi-xinfa",
+      "subcategory": "youzi-章盟主",
+      "content": "",
+      "isMindmap": true,
+      "docType": "思维导图",
+      "displayTitle": "章盟主07 机构常用的价值估值法 · 思维导图",
+      "excerpt": "【思维导图文件，请下载查看】",
+      "hasContent": true,
+      "date": "2027-01-01 10:00:00 +0800"
+    },
+    {
+      "id": "youzi-章盟主-深度研读报告-07机构估值法",
+      "title": "深度研读报告",
+      "category": "youzi-xinfa",
+      "subcategory": "youzi-章盟主",
+      "content": "",
+      "isMindmap": false,
+      "docType": "深度研读报告",
+      "displayTitle": "章盟主07 机构常用的价值估值法 - 深度研读报告",
+      "excerpt": "# 章盟主07 机构常用的价值估值法（深度研读报告） 绝对估值两个子模型（股利贴现小股东+自由现金流大股东）、巴菲特的秘密、散户学错工具、复杂模型是纸老虎。",
+      "hasContent": true,
+      "date": "2027-01-01 10:00:00 +0800"
+    },
+    {
       "id": "youzi-榜中榜-学习笔记",
       "title": "学习笔记",
       "category": "youzi-xinfa",
