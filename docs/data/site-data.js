@@ -3501,6 +3501,45 @@ window.siteData = {
       "date": "2027-01-01 10:00:00 +0800"
     },
     {
+      "id": "youzi-章盟主-学习笔记-08相对估值法",
+      "title": "学习笔记",
+      "category": "youzi-xinfa",
+      "subcategory": "youzi-章盟主",
+      "content": "",
+      "isMindmap": false,
+      "docType": "学习笔记",
+      "displayTitle": "章盟主08 相对估值法 - 学习笔记",
+      "excerpt": "# 章盟主08 相对估值法 A股讲的是故事，市场讲的是认知，个股只是认知的锚。四种相对估值法：PE/PB/PS/行业赛道对比。PE是结果不是原因。",
+      "hasContent": true,
+      "date": "2027-01-01 11:00:00 +0800"
+    },
+    {
+      "id": "youzi-章盟主-思维导图-08相对估值法",
+      "title": "思维导图",
+      "category": "youzi-xinfa",
+      "subcategory": "youzi-章盟主",
+      "content": "",
+      "isMindmap": true,
+      "docType": "思维导图",
+      "displayTitle": "章盟主08 相对估值法 · 思维导图",
+      "excerpt": "【思维导图文件，请下载查看】",
+      "hasContent": true,
+      "date": "2027-01-01 11:00:00 +0800"
+    },
+    {
+      "id": "youzi-章盟主-深度研读报告-08相对估值法",
+      "title": "深度研读报告",
+      "category": "youzi-xinfa",
+      "subcategory": "youzi-章盟主",
+      "content": "",
+      "isMindmap": false,
+      "docType": "深度研读报告",
+      "displayTitle": "章盟主08 相对估值法 - 深度研读报告",
+      "excerpt": "# 章盟主08 相对估值法（深度研读报告） A股讲的是故事、相对估值四种方法（PE/PB/PS/行业对比）、PE是市场对故事的定价、不同场景用不同方法。",
+      "hasContent": true,
+      "date": "2027-01-01 11:00:00 +0800"
+    },
+    {
       "id": "youzi-榜中榜-学习笔记",
       "title": "学习笔记",
       "category": "youzi-xinfa",
