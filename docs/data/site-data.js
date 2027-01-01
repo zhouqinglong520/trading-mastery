@@ -3657,6 +3657,45 @@ window.siteData = {
       "date": "2027-01-01 14:00:00 +0800"
     },
     {
+      "id": "youzi-章盟主-学习笔记-12加农炮狙击点",
+      "title": "学习笔记",
+      "category": "youzi-xinfa",
+      "subcategory": "youzi-章盟主",
+      "content": "",
+      "isMindmap": false,
+      "docType": "学习笔记",
+      "displayTitle": "章盟主12 第二个加农炮狙击点：买入即转势 - 学习笔记",
+      "excerpt": "# 章盟主12 加农炮狙击点 下跌后止跌之时=第二个狙击点。大机构抱团权重大票，加农炮式集中轰击转势点。抱团标志：业绩、基本面良好。",
+      "hasContent": true,
+      "date": "2027-01-02 10:00:00 +0800"
+    },
+    {
+      "id": "youzi-章盟主-思维导图-12加农炮狙击点",
+      "title": "思维导图",
+      "category": "youzi-xinfa",
+      "subcategory": "youzi-章盟主",
+      "content": "",
+      "isMindmap": true,
+      "docType": "思维导图",
+      "displayTitle": "章盟主12 加农炮狙击点 · 思维导图",
+      "excerpt": "【思维导图文件，请下载查看】",
+      "hasContent": true,
+      "date": "2027-01-02 10:00:00 +0800"
+    },
+    {
+      "id": "youzi-章盟主-深度研读报告-12加农炮狙击点",
+      "title": "深度研读报告",
+      "category": "youzi-xinfa",
+      "subcategory": "youzi-章盟主",
+      "content": "",
+      "isMindmap": false,
+      "docType": "深度研读报告",
+      "displayTitle": "章盟主12 加农炮狙击点：买入即转势 - 深度研读报告",
+      "excerpt": "# 章盟主12 加农炮狙击点（深度研读报告） 两个狙击点对比（高射炮主升浪vs加农炮下跌止跌）、抱团权重、机构估值法应用、假基本面导致抱团瓦解。",
+      "hasContent": true,
+      "date": "2027-01-02 10:00:00 +0800"
+    },
+    {
       "id": "youzi-榜中榜-学习笔记",
       "title": "学习笔记",
       "category": "youzi-xinfa",
