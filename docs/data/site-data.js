@@ -3696,6 +3696,45 @@ window.siteData = {
       "date": "2027-01-02 10:00:00 +0800"
     },
     {
+      "id": "youzi-章盟主-学习笔记-13迫击炮狙击点",
+      "title": "学习笔记",
+      "category": "youzi-xinfa",
+      "subcategory": "youzi-章盟主",
+      "content": "",
+      "isMindmap": false,
+      "docType": "学习笔记",
+      "displayTitle": "章盟主13 迫击炮狙击点：买入即轮动 - 学习笔记",
+      "excerpt": "# 章盟主13 迫击炮狙击点 一年大多数时间是横盘震荡。震荡市场题材必然轮动。用迫击炮打好日常运动战。横盘震荡分放量（3500亿以上）和缩量（2500以下）。",
+      "hasContent": true,
+      "date": "2027-01-02 11:00:00 +0800"
+    },
+    {
+      "id": "youzi-章盟主-思维导图-13迫击炮狙击点",
+      "title": "思维导图",
+      "category": "youzi-xinfa",
+      "subcategory": "youzi-章盟主",
+      "content": "",
+      "isMindmap": true,
+      "docType": "思维导图",
+      "displayTitle": "章盟主13 迫击炮狙击点 · 思维导图",
+      "excerpt": "【思维导图文件，请下载查看】",
+      "hasContent": true,
+      "date": "2027-01-02 11:00:00 +0800"
+    },
+    {
+      "id": "youzi-章盟主-深度研读报告-13迫击炮狙击点",
+      "title": "深度研读报告",
+      "category": "youzi-xinfa",
+      "subcategory": "youzi-章盟主",
+      "content": "",
+      "isMindmap": false,
+      "docType": "深度研读报告",
+      "displayTitle": "章盟主13 迫击炮狙击点：买入即轮动 - 深度研读报告",
+      "excerpt": "# 章盟主13 迫击炮狙击点（深度研读报告） 三个狙击点完整体系（高射炮主升浪/加农炮止跌/迫击炮震荡）、兵力布局三层次、横盘震荡放量vs缩量、轮动战实战。",
+      "hasContent": true,
+      "date": "2027-01-02 11:00:00 +0800"
+    },
+    {
       "id": "youzi-榜中榜-学习笔记",
       "title": "学习笔记",
       "category": "youzi-xinfa",
