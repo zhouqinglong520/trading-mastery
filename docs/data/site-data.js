@@ -3774,6 +3774,45 @@ window.siteData = {
       "date": "2027-01-02 12:00:00 +0800"
     },
     {
+      "id": "youzi-章盟主-学习笔记-15总集版",
+      "title": "学习笔记",
+      "category": "youzi-xinfa",
+      "subcategory": "youzi-章盟主",
+      "content": "",
+      "isMindmap": false,
+      "docType": "学习笔记",
+      "displayTitle": "章盟主15 操盘手趋势入门狙击法（总集版）- 学习笔记",
+      "excerpt": "# 章盟主15 总集版（索引） 00-14篇完整合订，76页。整个系列逻辑链：认知→系统→大资金→批判价投→懂机构→选择时机→三个武器→总结。",
+      "hasContent": true,
+      "date": "2027-01-02 13:00:00 +0800"
+    },
+    {
+      "id": "youzi-章盟主-思维导图-15总集版",
+      "title": "思维导图",
+      "category": "youzi-xinfa",
+      "subcategory": "youzi-章盟主",
+      "content": "",
+      "isMindmap": true,
+      "docType": "思维导图",
+      "displayTitle": "章盟主15 总集版索引 · 思维导图",
+      "excerpt": "【思维导图文件，请下载查看】",
+      "hasContent": true,
+      "date": "2027-01-02 13:00:00 +0800"
+    },
+    {
+      "id": "youzi-章盟主-深度研读报告-15总集版",
+      "title": "深度研读报告",
+      "category": "youzi-xinfa",
+      "subcategory": "youzi-章盟主",
+      "content": "",
+      "isMindmap": false,
+      "docType": "深度研读报告",
+      "displayTitle": "章盟主15 总集版 - 深度研读报告",
+      "excerpt": "# 章盟主15 总集版（深度研读报告） 整个系列的逻辑演进：认知层→批判价投→懂机构估值→选择时机→三个武器→总结。学习路径建议。",
+      "hasContent": true,
+      "date": "2027-01-02 13:00:00 +0800"
+    },
+    {
       "id": "youzi-榜中榜-学习笔记",
       "title": "学习笔记",
       "category": "youzi-xinfa",
