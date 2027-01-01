@@ -3735,6 +3735,45 @@ window.siteData = {
       "date": "2027-01-02 11:00:00 +0800"
     },
     {
+      "id": "youzi-章盟主-学习笔记-14狙击法总结",
+      "title": "学习笔记",
+      "category": "youzi-xinfa",
+      "subcategory": "youzi-章盟主",
+      "content": "",
+      "isMindmap": false,
+      "docType": "学习笔记",
+      "displayTitle": "章盟主14 狙击法总结 - 学习笔记",
+      "excerpt": "# 章盟主14 狙击法总结（总结篇） 市场=认知的运动。系统=认知转折的闭环。三句话：弱势买白马/稳定轮动题材/强势猛干龙头。众人研究题材，你研究众人。",
+      "hasContent": true,
+      "date": "2027-01-02 12:00:00 +0800"
+    },
+    {
+      "id": "youzi-章盟主-思维导图-14狙击法总结",
+      "title": "思维导图",
+      "category": "youzi-xinfa",
+      "subcategory": "youzi-章盟主",
+      "content": "",
+      "isMindmap": true,
+      "docType": "思维导图",
+      "displayTitle": "章盟主14 狙击法总结 · 思维导图",
+      "excerpt": "【思维导图文件，请下载查看】",
+      "hasContent": true,
+      "date": "2027-01-02 12:00:00 +0800"
+    },
+    {
+      "id": "youzi-章盟主-深度研读报告-14狙击法总结",
+      "title": "深度研读报告",
+      "category": "youzi-xinfa",
+      "subcategory": "youzi-章盟主",
+      "content": "",
+      "isMindmap": false,
+      "docType": "深度研读报告",
+      "displayTitle": "章盟主14 狙击法总结 - 深度研读报告",
+      "excerpt": "# 章盟主14 狙击法总结（深度研读报告） 章盟主整个系列的核心提炼：市场=认知的运动、系统=认知转折的闭环、三句话实战应用、众人研究题材你研究众人。",
+      "hasContent": true,
+      "date": "2027-01-02 12:00:00 +0800"
+    },
+    {
       "id": "youzi-榜中榜-学习笔记",
       "title": "学习笔记",
       "category": "youzi-xinfa",
