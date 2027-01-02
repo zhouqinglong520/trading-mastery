@@ -1070,6 +1070,45 @@ window.siteData = {
       "date": "2026-12-25 20:00:00 +0800"
     },
     {
+      "id": "youzi-92科比-学习笔记-新生代首板高手",
+      "title": "学习笔记",
+      "category": "youzi-xinfa",
+      "subcategory": "youzi-92科比",
+      "content": "",
+      "isMindmap": false,
+      "docType": "学习笔记",
+      "displayTitle": "92科比 新生代首板高手（深化版）- 学习笔记",
+      "excerpt": "# 92科比 新生代首板高手（深化版） 大道无形，买入即是赚钱的点。情绪周期四阶段：低位/主升/高位/主跌。35条直播精华。基于6450字真实原文。",
+      "hasContent": true,
+      "date": "2027-01-02 14:00:00 +0800"
+    },
+    {
+      "id": "youzi-92科比-思维导图-新生代首板高手",
+      "title": "思维导图",
+      "category": "youzi-xinfa",
+      "subcategory": "youzi-92科比",
+      "content": "",
+      "isMindmap": true,
+      "docType": "思维导图",
+      "displayTitle": "92科比 新生代首板高手（深化版）· 思维导图",
+      "excerpt": "【思维导图文件，请下载查看】",
+      "hasContent": true,
+      "date": "2027-01-02 14:00:00 +0800"
+    },
+    {
+      "id": "youzi-92科比-深度研读报告-新生代首板高手",
+      "title": "深度研读报告",
+      "category": "youzi-xinfa",
+      "subcategory": "youzi-92科比",
+      "content": "",
+      "isMindmap": false,
+      "docType": "深度研读报告",
+      "displayTitle": "92科比 新生代首板高手（深化版）- 深度研读报告",
+      "excerpt": "# 92科比 新生代首板高手（深度研读报告） 情绪周期四阶段、大道无形、题材预判、投机本质（筹码交换）、分仓智慧。基于6450字真实原文，15页PDF。",
+      "hasContent": true,
+      "date": "2027-01-02 14:00:00 +0800"
+    },
+    {
       "id": "youzi-ASKING-学习笔记",
       "title": "学习笔记",
       "category": "youzi-xinfa",
