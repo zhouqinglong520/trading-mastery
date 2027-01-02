@@ -25,6 +25,30 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23a01a1a'/%3E%3Ctext x='50' y='70' font-size='58' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3E易%3C/text%3E%3C/svg%3E" type="image/svg+xml">
   <link rel="preload" href="data/site-data.js?v=20261230a" as="script">
   <link rel="stylesheet" href="assets/reader.css?v=20261230a">
+  <style>
+    /* 公众号留资卡：仅新增入口，不改动既有内容与广告位 */
+    #mcLeadCard {
+      position: fixed; right: 16px; bottom: 16px; z-index: 160;
+      width: 268px; padding: 13px 14px 12px;
+      background: var(--bg-elevated); color: var(--text);
+      border: 1px solid var(--border-strong); border-radius: 10px;
+      box-shadow: 0 8px 26px rgba(0, 0, 0, .16);
+      font-size: 12px; line-height: 1.6;
+    }
+    #mcLeadCard[hidden] { display: none; }
+    #mcLeadCard .mc-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+    #mcLeadCard .mc-title { font-size: 13px; font-weight: 700; color: var(--accent); }
+    #mcLeadCard .mc-close { border: 0; background: transparent; color: var(--text-mute); cursor: pointer; font-size: 16px; line-height: 1; padding: 2px 4px; }
+    #mcLeadCard .mc-line { color: var(--text-soft); margin: 2px 0; }
+    #mcLeadCard .mc-kw { display: inline-block; padding: 0 5px; border-radius: 4px; background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+    #mcLeadCard .mc-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; padding-top: 7px; border-top: 1px solid var(--border); }
+    #mcLeadCard .mc-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+    #mcLeadCard .mc-link:hover { text-decoration: underline; }
+    #mcLeadCard .mc-note { color: var(--text-mute); font-size: 10px; }
+    @media (max-width: 720px) {
+      #mcLeadCard { left: 10px; right: 10px; bottom: 10px; width: auto; padding: 10px 12px; font-size: 11px; }
+    }
+  </style>
 </head>
 <body>
   <a class="sr-only" id="skipLink" href="#/" style="top:8px;left:8px;z-index:300;background:#fff;padding:8px">跳到搜索框</a>
@@ -71,6 +95,18 @@
       </main>
     </div>
   </div>
+  <aside id="mcLeadCard" aria-label="公众号与社区入口">
+    <div class="mc-head">
+      <span class="mc-title">公众号 · 铭澈凌玄</span>
+      <button type="button" class="mc-close" id="mcLeadClose" aria-label="收起入口">×</button>
+    </div>
+    <div class="mc-line">回复 <span class="mc-kw">游资</span> 领心法与思维导图目录</div>
+    <div class="mc-line">回复 <span class="mc-kw">指标</span> 进信号台指标社区</div>
+    <div class="mc-foot">
+      <a class="mc-link" href="https://tdx.kechengzl.top/?utm_source=github_pages&amp;utm_medium=lead_card&amp;utm_campaign=youzi" target="_blank" rel="noopener noreferrer">进入信号台论坛 →</a>
+      <span class="mc-note">仅供学习交流</span>
+    </div>
+  </aside>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <noscript>
     <div style="position:fixed;inset:0;z-index:500;padding:40px;background:#faf8f4;color:#2c241b;text-align:center">
@@ -80,5 +116,13 @@
   </noscript>
   <script src="data/site-data.js?v=20270102e"></script>
   <script src="assets/app.js?v=20270102e"></script>
+  <script>
+    const mcLeadCard = document.getElementById('mcLeadCard');
+    if (localStorage.getItem('mcLeadClosed') === '1') mcLeadCard.hidden = true;
+    document.getElementById('mcLeadClose').addEventListener('click', () => {
+      mcLeadCard.hidden = true;
+      localStorage.setItem('mcLeadClosed', '1');
+    });
+  </script>
 </body>
 </html>
